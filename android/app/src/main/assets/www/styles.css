@@ -428,6 +428,40 @@ h1 {
   text-shadow: 0 0 8px rgba(255, 180, 72, 0.68);
 }
 
+.visual-speed-button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.creative-control.visual-speed-button { min-width: 150px; gap: 12px; }
+.visual-speed-button strong { color: #fff4db; font-size: 0.88rem; }
+.visual-speed-button > * { position: relative; z-index: 1; }
+.visual-speed-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,.7) 49%, transparent 73%);
+  transform: translateX(-160%) skewX(-15deg);
+}
+.visual-speed-button.speed-shift::after,
+.android-car .car-deck button.visual-speed-button.speed-shift::after { animation: speedSweep 700ms ease-out; }
+.visual-speed-button.speed-shift > * { animation: speedIgnition 650ms ease-out; }
+@keyframes speedSweep {
+  from { opacity: 1; transform: translateX(-160%) skewX(-15deg); }
+  to { opacity: 0; transform: translateX(160%) skewX(-15deg); }
+}
+@keyframes speedIgnition {
+  30% { transform: translateY(-2px) scale(1.08); text-shadow: 0 0 16px var(--speed-colour); }
+  100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .visual-speed-button.speed-shift::after,
+  .android-car .car-deck button.visual-speed-button.speed-shift::after,
+  .visual-speed-button.speed-shift > * { animation: none; }
+}
+
 .creative-control:hover {
   border-color: rgba(153, 248, 237, 0.9);
   filter: brightness(1.16);

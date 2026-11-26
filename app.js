@@ -70,6 +70,8 @@ const carPlayButton = document.querySelector("#carPlayButton");
 const carNextButton = document.querySelector("#carNextButton");
 const desktopNextVisualButton = document.querySelector("#desktopNextVisualButton");
 const desktopAlchemyButton = document.querySelector("#desktopAlchemyButton");
+const desktopSpeedButton = document.querySelector("#desktopSpeedButton");
+const desktopSpeedLabel = document.querySelector("#desktopSpeedLabel");
 if (window.AndroidWaveDeck) {
   document.documentElement.classList.add("android-car");
   document.body.classList.add("android-car");
@@ -110,8 +112,11 @@ autumnVisualOptions.push(['thehermit', 'IX · The Hermit']);
 autumnVisualOptions.push(['thehangedman', 'XII · The Hanged Man']);
 autumnVisualOptions.push(['wheeloffortune', 'X · Wheel of Fortune']);
 autumnVisualOptions.push(['strength', 'XI · Strength']);
+autumnVisualOptions.push(['death', 'XIII · Death']);
 autumnVisualOptions.push(['dmtvisions', 'DMT Visions']);
 autumnVisualOptions.push(['bonkingbonobos', 'Bonking Bonobos']);
+autumnVisualOptions.push(['sandscape', 'Sandscape']);
+autumnVisualOptions.push(['androidcouture', 'What those bloody androids are wearing..']);
 const arcanaSuits = [
   { id: 'cups', label: 'Cups', visuals: ['swampbubbles', 'lizardlouche', 'goddesskisses', 'turtleriver', 'oilslide', 'oysterpearls', 'waterlilies', 'innerspace', 'champagnefountain', 'shysmiles', 'ratrace', 'sunflowersmiles', 'opiumeater', 'lifestudies', 'dawncobweb', 'lingerie', 'androidchicks', 'boilingpot'] },
   { id: 'swords', label: 'Swords', visuals: ['arrowstorm', 'knifethunk', 'lightning', 'asteroids', 'warofroses', 'thescream', 'yourcall', 'beowulf', 'churchill', 'ironlady', 'blair', 'pnp', 'bones', 'spaced', 'romans', 'oldschoolgames'] },
@@ -138,8 +143,8 @@ const minorSuitSize = 14;
 const wands = arcanaSuits.find(suit => suit.id === 'wands').visuals;
 wands.unshift(...wands.splice(wands.indexOf('equalizer'), 1));
 const damnedVisuals = arcanaSuits.flatMap(suit => suit.visuals.splice(minorSuitSize));
-damnedVisuals.push('dmtvisions', 'bonkingbonobos');
-arcanaSuits.push({ id: 'major', label: 'Major Arcana', visuals: ['thefool', 'themagician', 'thepriestess', 'theempress', 'theemperor', 'thehierophant', 'thelovers', 'thechariot', 'justice', 'thehermit', 'wheeloffortune', 'strength', 'thehangedman'] });
+damnedVisuals.push('dmtvisions', 'bonkingbonobos', 'sandscape', 'androidcouture');
+arcanaSuits.push({ id: 'major', label: 'Major Arcana', visuals: ['thefool', 'themagician', 'thepriestess', 'theempress', 'theemperor', 'thehierophant', 'thelovers', 'thechariot', 'justice', 'thehermit', 'wheeloffortune', 'strength', 'thehangedman', 'death'] });
 arcanaSuits.push({ id: 'damned', label: 'The Damned', visuals: damnedVisuals });
 const allVisualOptions = new Map([...summerVisualOptions, ...autumnVisualOptions].map(([value, label]) => [value, value === 'thefool' ? label : label.replace(/^\d+\s*[·.]\s*/, '')]));
 const visualSourceSeason = new Map([...summerVisualOptions.map(([value]) => [value, 'summer']), ...autumnVisualOptions.map(([value]) => [value, 'autumn'])]);
@@ -241,8 +246,11 @@ function activeAlchemyRecipes() {
   if (visualizerSelect.value === 'thehangedman') return window.TheHangedMan.recipes;
   if (visualizerSelect.value === 'wheeloffortune') return window.WheelOfFortune.recipes;
   if (visualizerSelect.value === 'strength') return window.Strength.recipes;
+  if (visualizerSelect.value === 'death') return window.DeathArcana.recipes;
   if (visualizerSelect.value === 'dmtvisions') return window.DmtVisions.recipes;
   if (visualizerSelect.value === 'bonkingbonobos') return window.BonkingBonobos.recipes;
+  if (visualizerSelect.value === 'sandscape') return window.Sandscape.recipes;
+  if (visualizerSelect.value === 'androidcouture') return window.AndroidCouture.recipes;
   if (visualizerSelect.value === 'spades') return window.Spades.recipes;
   if (visualizerSelect.value === 'clubs') return window.Clubs.recipes;
   if (visualizerSelect.value === 'hearts') return window.Hearts.recipes;
@@ -300,6 +308,23 @@ function activeAlchemyRecipes() {
   if (visualizerSelect.value === 'dawncobweb') return window.DawnCobweb.recipes;
   return visualizerSelect.value === 'toadstools' ? window.AutumnToadstools.recipes : window.AutumnWatch.recipes;
 }
+const sceneSpeedClock = { visual: null, last: null, time: 0 };
+function visualSceneTime(animate, idleTime) {
+  if (sceneSpeedClock.visual !== visualizerSelect.value) {
+    Object.assign(sceneSpeedClock, { visual: visualizerSelect.value, last: null, time: idleTime });
+  }
+  if (!animate) {
+    sceneSpeedClock.last = null;
+    return idleTime;
+  }
+  const now = performance.now();
+  if (sceneSpeedClock.last !== null) {
+    sceneSpeedClock.time += Math.min(250, Math.max(0, now - sceneSpeedClock.last)) * fireworkSpeedMultiplier();
+  }
+  sceneSpeedClock.last = now;
+  return sceneSpeedClock.time;
+}
+
 function drawAutumnFrame(c, buffer = null) {
   let bass = 0, mid = 0, treble = 0;
   if (buffer && analyser) {
@@ -310,92 +335,110 @@ function drawAutumnFrame(c, buffer = null) {
     for (let i = low; i < high; i++) mid += buffer[i] / (255 * Math.max(1, high - low));
     for (let i = high; i < buffer.length; i++) treble += buffer[i] / (255 * (buffer.length - high));
   }
+  if (visualizerSelect.value === 'androidcouture') {
+    window.AndroidCouture.draw(c, visualizer.width, visualizer.height, visualSceneTime(Boolean(buffer), 3000), {
+      form: fireworkFormSelect.value, bass, mid, treble,
+    });
+    return;
+  }
+  if (visualizerSelect.value === 'sandscape') {
+    window.Sandscape.draw(c, visualizer.width, visualizer.height, visualSceneTime(Boolean(buffer), 8200), {
+      form: fireworkFormSelect.value, bass, mid, treble,
+    });
+    return;
+  }
   if (visualizerSelect.value === 'bonkingbonobos') {
-    window.BonkingBonobos.draw(c, visualizer.width, visualizer.height, buffer ? performance.now() : 9400, {
+    window.BonkingBonobos.draw(c, visualizer.width, visualizer.height, visualSceneTime(Boolean(buffer), 9400), {
       form: fireworkFormSelect.value, bass, mid, treble,
     });
     return;
   }
   if (visualizerSelect.value === 'dmtvisions') {
-    window.DmtVisions.draw(c, visualizer.width, visualizer.height, buffer ? performance.now() : 1600, {
+    window.DmtVisions.draw(c, visualizer.width, visualizer.height, visualSceneTime(Boolean(buffer), 1600), {
+      form: fireworkFormSelect.value, bass, mid, treble,
+    });
+    return;
+  }
+  if (visualizerSelect.value === 'death') {
+    window.DeathArcana.draw(c, visualizer.width, visualizer.height, visualSceneTime(Boolean(buffer), 6000), {
       form: fireworkFormSelect.value, bass, mid, treble,
     });
     return;
   }
   if (visualizerSelect.value === 'strength') {
-    window.Strength.draw(c, visualizer.width, visualizer.height, buffer ? performance.now() : 3500, {
+    window.Strength.draw(c, visualizer.width, visualizer.height, visualSceneTime(Boolean(buffer), 3500), {
       form: fireworkFormSelect.value, bass, mid, treble,
     });
     return;
   }
   if (visualizerSelect.value === 'wheeloffortune') {
-    window.WheelOfFortune.draw(c, visualizer.width, visualizer.height, buffer ? performance.now() : 20500, {
+    window.WheelOfFortune.draw(c, visualizer.width, visualizer.height, visualSceneTime(Boolean(buffer), 20500), {
       form: fireworkFormSelect.value, bass, mid, treble,
     });
     return;
   }
   if (visualizerSelect.value === 'thehangedman') {
-    window.TheHangedMan.draw(c, visualizer.width, visualizer.height, buffer ? performance.now() : 6500, {
+    window.TheHangedMan.draw(c, visualizer.width, visualizer.height, visualSceneTime(Boolean(buffer), 6500), {
       form: fireworkFormSelect.value, bass, mid, treble,
     });
     return;
   }
   if (visualizerSelect.value === 'thehermit') {
-    window.TheHermit.draw(c, visualizer.width, visualizer.height, buffer ? performance.now() : 8200, {
+    window.TheHermit.draw(c, visualizer.width, visualizer.height, visualSceneTime(Boolean(buffer), 8200), {
       form: fireworkFormSelect.value, bass, mid, treble,
     });
     return;
   }
   if (visualizerSelect.value === 'justice') {
-    window.Justice.draw(c, visualizer.width, visualizer.height, buffer ? performance.now() : 8450, {
+    window.Justice.draw(c, visualizer.width, visualizer.height, visualSceneTime(Boolean(buffer), 8450), {
       form: fireworkFormSelect.value, bass, mid, treble,
     });
     return;
   }
   if (visualizerSelect.value === 'thechariot') {
-    window.TheChariot.draw(c, visualizer.width, visualizer.height, buffer ? performance.now() : 9700, {
+    window.TheChariot.draw(c, visualizer.width, visualizer.height, visualSceneTime(Boolean(buffer), 9700), {
       form: fireworkFormSelect.value, bass, mid, treble,
     });
     return;
   }
   if (visualizerSelect.value === 'thelovers') {
-    window.TheLovers.draw(c, visualizer.width, visualizer.height, buffer ? performance.now() : 9300, {
+    window.TheLovers.draw(c, visualizer.width, visualizer.height, visualSceneTime(Boolean(buffer), 9300), {
       form: fireworkFormSelect.value, bass, mid, treble,
     });
     return;
   }
   if (visualizerSelect.value === 'thehierophant') {
-    window.TheHierophant.draw(c, visualizer.width, visualizer.height, buffer ? performance.now() : 8800, {
+    window.TheHierophant.draw(c, visualizer.width, visualizer.height, visualSceneTime(Boolean(buffer), 8800), {
       form: fireworkFormSelect.value, bass, mid, treble,
     });
     return;
   }
   if (visualizerSelect.value === 'theemperor') {
-    window.TheEmperor.draw(c, visualizer.width, visualizer.height, buffer ? performance.now() : 8400, {
+    window.TheEmperor.draw(c, visualizer.width, visualizer.height, visualSceneTime(Boolean(buffer), 8400), {
       form: fireworkFormSelect.value, bass, mid, treble,
     });
     return;
   }
   if (visualizerSelect.value === 'theempress') {
-    window.TheEmpress.draw(c, visualizer.width, visualizer.height, buffer ? performance.now() : 6000, {
+    window.TheEmpress.draw(c, visualizer.width, visualizer.height, visualSceneTime(Boolean(buffer), 6000), {
       form: fireworkFormSelect.value, bass, mid, treble,
     });
     return;
   }
   if (visualizerSelect.value === 'thepriestess') {
-    window.ThePriestess.draw(c, visualizer.width, visualizer.height, buffer ? performance.now() : 6000, {
+    window.ThePriestess.draw(c, visualizer.width, visualizer.height, visualSceneTime(Boolean(buffer), 6000), {
       form: fireworkFormSelect.value, bass, mid, treble,
     });
     return;
   }
   if (visualizerSelect.value === 'themagician') {
-    window.TheMagician.draw(c, visualizer.width, visualizer.height, buffer ? performance.now() : 6000, {
+    window.TheMagician.draw(c, visualizer.width, visualizer.height, visualSceneTime(Boolean(buffer), 6000), {
       form: fireworkFormSelect.value, bass, mid, treble,
     });
     return;
   }
   if (visualizerSelect.value === 'thefool') {
-    window.TheFool.draw(c, visualizer.width, visualizer.height, buffer ? performance.now() : 6000, {
+    window.TheFool.draw(c, visualizer.width, visualizer.height, visualSceneTime(Boolean(buffer), 6000), {
       form: fireworkFormSelect.value, bass, mid, treble,
     });
     return;
@@ -1069,6 +1112,12 @@ const visualizerConfigs = {
     labels: { form: 'Alchemy' },
     forms: window.Strength.forms,
   },
+  death: {
+    ariaLabel: 'Death: a last waltz, living earth, a pale rider, metamorphosis and a game of cards',
+    controls: { size: false, count: false, grasp: false, speed: false, theme: false },
+    labels: { form: 'Alchemy' },
+    forms: window.DeathArcana.forms,
+  },
   wheeloffortune: {
     ariaLabel: 'Wheel of Fortune: an approach to an immense inhabited orbital station, from edge-on to face-on',
     controls: { size: false, count: false, grasp: false, speed: false, theme: false },
@@ -1110,6 +1159,18 @@ const visualizerConfigs = {
     controls: { size: false, count: false, grasp: false, speed: false, theme: false },
     labels: { form: 'Alchemy' },
     forms: window.BonkingBonobos.forms,
+  },
+  sandscape: {
+    ariaLabel: 'Sandscape: musical sandstorms reveal a buried face and fleeting frontier omens',
+    controls: { size: false, count: false, grasp: false, speed: false, theme: false },
+    labels: { form: 'Alchemy' },
+    forms: window.Sandscape.forms,
+  },
+  androidcouture: {
+    ariaLabel: 'Adult android couture: silk, chrome, velvet and the morning after',
+    controls: { size: false, count: false, grasp: false, speed: false, theme: false },
+    labels: { form: 'Alchemy' },
+    forms: window.AndroidCouture.forms,
   },
   thehierophant: {
     ariaLabel: 'The Hierophant: a lantern procession, a lesson in the stars, and a flame passed across the hills',
@@ -2019,16 +2080,16 @@ function currentTrackDisplayName() {
 }
 
 function pulseFullscreenInfo() {
-  const player = document.querySelector(".player");
-  if (!player.classList.contains("visual-fullscreen")) {
-    return;
-  }
+  if (isAndroidCarMode) return;
+  const alchemy = activeAlchemyRecipes()[alchemyRecipeIndex()]?.name
+    || fireworkFormSelect.selectedOptions[0]?.textContent;
 
   fullscreenInfoPulse = {
     startedAt: performance.now(),
     duration: 3300,
     track: currentTrackDisplayName(),
     visual: visualizerDisplayName(),
+    alchemy: alchemy || '',
   };
 
   if (!animationId) {
@@ -2067,7 +2128,7 @@ function drawFullscreenInfo(canvasContext) {
   canvasContext.textBaseline = "middle";
 
   canvasContext.fillStyle = `rgba(0, 0, 0, ${0.28 * alpha})`;
-  canvasContext.fillRect(width * 0.07, height * 0.3, width * 0.86, height * 0.38);
+  canvasContext.fillRect(width * 0.07, height * 0.23, width * 0.86, height * 0.54);
 
   const visualGradient = canvasContext.createLinearGradient(width * 0.18, 0, width * 0.82, 0);
   visualGradient.addColorStop(0, hsla(visualHue, 100, 66, 0.95));
@@ -2083,18 +2144,22 @@ function drawFullscreenInfo(canvasContext) {
   canvasContext.shadowColor = hsla(contrastHue, 100, 58, 0.76);
   canvasContext.fillStyle = hsla(visualHue, 100, 72, 0.82);
   canvasContext.font = `700 ${labelSize}px "Segoe UI", system-ui, sans-serif`;
-  canvasContext.fillText("Visual", width * 0.5, height * 0.39, maxWidth);
+  canvasContext.fillText("Visual", width * 0.5, height * 0.30, maxWidth);
   canvasContext.fillStyle = visualGradient;
   canvasContext.font = `800 ${visualSize * pulse}px "Segoe UI", system-ui, sans-serif`;
-  canvasContext.fillText(fullscreenInfoPulse.visual, width * 0.5, height * 0.46, maxWidth);
+  canvasContext.fillText(fullscreenInfoPulse.visual, width * 0.5, height * 0.37, maxWidth);
+  canvasContext.font = `700 ${labelSize}px "Segoe UI", system-ui, sans-serif`;
+  canvasContext.fillText("Alchemy", width * 0.5, height * 0.46, maxWidth);
+  canvasContext.font = `800 ${visualSize * pulse}px "Segoe UI", system-ui, sans-serif`;
+  canvasContext.fillText(fullscreenInfoPulse.alchemy, width * 0.5, height * 0.53, maxWidth);
 
   canvasContext.shadowColor = hsla(trackHue, 100, 58, 0.76);
   canvasContext.fillStyle = hsla((trackHue + 178) % 360, 100, 72, 0.82);
   canvasContext.font = `700 ${labelSize}px "Segoe UI", system-ui, sans-serif`;
-  canvasContext.fillText("Track", width * 0.5, height * 0.55, maxWidth);
+  canvasContext.fillText("Track", width * 0.5, height * 0.62, maxWidth);
   canvasContext.fillStyle = trackGradient;
   canvasContext.font = `800 ${trackSize * pulse}px "Segoe UI", system-ui, sans-serif`;
-  canvasContext.fillText(fullscreenInfoPulse.track, width * 0.5, height * 0.62, maxWidth);
+  canvasContext.fillText(fullscreenInfoPulse.track, width * 0.5, height * 0.70, maxWidth);
   canvasContext.restore();
 
   if (!animationId && fullscreenInfoPulse) {
@@ -2219,6 +2284,7 @@ function setControlsEnabled(enabled) {
     carAgitationButton,
     desktopNextVisualButton,
     desktopAlchemyButton,
+    desktopSpeedButton,
     carSeasonButton,
     desktopSeasonButton,
     settingsButton,
@@ -2268,10 +2334,6 @@ function visualizerTheme() {
 
 function fireworkSpeedMultiplier() {
   const baseSpeed = Number(fireworkSpeed.value) || 1;
-  if (!isAndroidCarMode) {
-    return baseSpeed;
-  }
-
   return baseSpeed * carAgitationGears[carAgitationGear].multiplier;
 }
 
@@ -2310,13 +2372,20 @@ function updateCarAgitationLabel() {
     },
   ];
   const speedStyle = speedStyles[carAgitationGear] || speedStyles[0];
-  carAgitationSymbol.textContent = ">";
+  carAgitationSymbol.textContent = String(carAgitationGear + 1);
   carAgitationLabel.textContent = "Speed";
-  carAgitationButton.style.setProperty("--speed-level", String(progress));
-  carAgitationButton.style.borderColor = speedStyle.border;
-  carAgitationButton.style.background = speedStyle.background;
-  carAgitationButton.style.boxShadow = `inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -3px 8px rgba(0, 0, 0, 0.56), ${speedStyle.glow}, 0 2px 8px rgba(0, 0, 0, 0.36)`;
-  carAgitationButton.setAttribute("aria-label", `Visual speed ${carAgitationGear + 1}: ${gear.label}`);
+  desktopSpeedLabel.textContent = gear.label;
+  for (const button of [carAgitationButton, desktopSpeedButton]) {
+    button.classList.add('visual-speed-button');
+    button.style.setProperty('--speed-level', String(progress));
+    button.style.setProperty('--speed-colour', speedStyle.border);
+    button.style.borderColor = speedStyle.border;
+    button.style.background = speedStyle.background;
+    button.style.boxShadow = `inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -3px 8px rgba(0, 0, 0, 0.56), ${speedStyle.glow}, 0 2px 8px rgba(0, 0, 0, 0.36)`;
+    button.setAttribute('aria-label', `Visual speed ${carAgitationGear + 1}: ${gear.label}. Next speed`);
+    button.title = `Visual speed: ${gear.label} (${gear.multiplier}x). Music speed is unchanged.`;
+  }
+  updateFireworkSpeedLabel();
 }
 
 function shimmerCarButton(button) {
@@ -2362,7 +2431,13 @@ function updateAlchemyProgress() {
 function cycleCarAgitationGear() {
   carAgitationGear = (carAgitationGear + 1) % carAgitationGears.length;
   updateCarAgitationLabel();
+  for (const button of [carAgitationButton, desktopSpeedButton]) {
+    button.classList.remove('speed-shift');
+    void button.offsetWidth;
+    button.classList.add('speed-shift');
+  }
   pulseStageLabel("visual", `Speed ${carAgitationGear + 1}: ${carAgitationGears[carAgitationGear].label}`);
+  stagePulse.hue = [210, 180, 155, 38, 8][carAgitationGear];
   if (!animationId) {
     drawIdleVisualizer();
   }
@@ -2503,6 +2578,9 @@ function alchemyRecipeIndex() {
   if (visualizerSelect.value === 'strength') {
     return Math.max(0, window.Strength.forms.findIndex(([id]) => id === fireworkFormSelect.value));
   }
+  if (visualizerSelect.value === 'death') {
+    return Math.max(0, window.DeathArcana.forms.findIndex(([id]) => id === fireworkFormSelect.value));
+  }
   if (visualizerSelect.value === 'wheeloffortune') {
     return Math.max(0, window.WheelOfFortune.forms.findIndex(([id]) => id === fireworkFormSelect.value));
   }
@@ -2523,6 +2601,12 @@ function alchemyRecipeIndex() {
   }
   if (visualizerSelect.value === 'bonkingbonobos') {
     return Math.max(0, window.BonkingBonobos.forms.findIndex(([id]) => id === fireworkFormSelect.value));
+  }
+  if (visualizerSelect.value === 'sandscape') {
+    return Math.max(0, window.Sandscape.forms.findIndex(([id]) => id === fireworkFormSelect.value));
+  }
+  if (visualizerSelect.value === 'androidcouture') {
+    return Math.max(0, window.AndroidCouture.forms.findIndex(([id]) => id === fireworkFormSelect.value));
   }
   if (visualizerSelect.value === 'thehierophant') {
     return Math.max(0, window.TheHierophant.forms.findIndex(([id]) => id === fireworkFormSelect.value));
@@ -3253,8 +3337,8 @@ function applyAlchemicalAdjustment(recipeIndex = null) {
   const visualizer = visualizerSelect.value;
   const step = alchemicalStepByVisual[visualizer] || 0;
   const selectedIndex = Number.isInteger(recipeIndex) ? recipeIndex
-    : ['thelovers', 'thechariot', 'justice', 'thehermit', 'thehangedman', 'wheeloffortune', 'strength'].includes(visualizer) ? alchemyRecipeIndex() + 1
-    : visualizer === 'bonkingbonobos' ? alchemyRecipeIndex() + 1
+    : ['thelovers', 'thechariot', 'justice', 'thehermit', 'thehangedman', 'wheeloffortune', 'strength', 'death'].includes(visualizer) ? alchemyRecipeIndex() + 1
+    : ['bonkingbonobos', 'sandscape', 'androidcouture'].includes(visualizer) ? alchemyRecipeIndex() + 1
     : ['slitscan', 'schlieren', 'anamorphic', 'bipack', 'gameoflife', 'hearts', 'clubs', 'spades', 'hellstromhive', 'berzerk', 'thefool', 'themagician', 'thepriestess', 'theempress', 'theemperor', 'thehierophant', 'dmtvisions'].includes(visualizer) ? alchemyRecipeIndex() + 1
     : visualizer === "starrynight" || visualizer === "waterlilies" || visualizer === "thescream" || visualizer === "mondrian" || visualizer === "pollocks" || visualizer === "yourcall" || visualizer === "birdseye" || visualizer === "walkegyptian" || visualizer === "romans" || visualizer === "lifestudies" || visualizer === "oldschoolgames" || visualizer === "spaced" || visualizer === "innerspace" || visualizer === "champagnefountain" || visualizer === "puntingwithladies" || visualizer === "shysmiles" || visualizer === "beowulf" || visualizer === "hanselgretel" || visualizer === "opiumeater" || visualizer === "bones" || visualizer === "churchill" || visualizer === "ironlady" || visualizer === "blair" || visualizer === "pnp" || visualizer === "plentyofpuff" ? alchemyRecipeIndex() + 1 : step;
   const recipe = activeAlchemyRecipes()[selectedIndex % activeAlchemyRecipes().length];
@@ -15108,7 +15192,9 @@ window.addEventListener("pointermove", (event) => {
   }
 
   const bounds = visualizer.getBoundingClientRect();
-  pulseFullscreenInfo();
+  if (event.pointerType !== 'touch'
+      && event.clientX >= bounds.left && event.clientX <= bounds.right
+      && event.clientY >= bounds.top && event.clientY <= bounds.bottom) pulseFullscreenInfo();
   if (!bounds.width || !bounds.height) {
     return;
   }
@@ -15483,6 +15569,7 @@ previousButton.addEventListener("click", () => changeTrackByStep(-1));
 fullscreenButton.addEventListener("click", toggleVisualFullscreen);
 desktopNextVisualButton.addEventListener("click", () => changeVisualizerByStep(1));
 desktopAlchemyButton.addEventListener("click", () => applyAlchemicalAdjustment());
+desktopSpeedButton.addEventListener("click", cycleCarAgitationGear);
 carFolderButton.addEventListener("click", openLibraryPicker);
 settingsFolderButton.addEventListener("click", openLibraryPicker);
 settingsButton.addEventListener("click", openSettingsCatalogue);

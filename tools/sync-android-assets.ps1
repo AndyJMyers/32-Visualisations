@@ -78,5 +78,8 @@ Copy-Item -LiteralPath (Join-Path $repoRoot "the-hermit.js") -Destination (Join-
 Copy-Item -LiteralPath (Join-Path $repoRoot "the-hanged-man.js") -Destination (Join-Path $assetRoot "the-hanged-man.js") -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "wheel-of-fortune.js") -Destination (Join-Path $assetRoot "wheel-of-fortune.js") -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "strength.js") -Destination (Join-Path $assetRoot "strength.js") -Force
+Copy-Item -LiteralPath (Join-Path $repoRoot "death.js") -Destination (Join-Path $assetRoot "death.js") -Force
+Copy-Item -LiteralPath (Join-Path $repoRoot "sandscape.js") -Destination (Join-Path $assetRoot "sandscape.js") -Force
+Copy-Item -LiteralPath (Join-Path $repoRoot "android-couture.js") -Destination (Join-Path $assetRoot "android-couture.js") -Force
 
 Write-Host "Synced web assets into android/app/src/main/assets/www"
