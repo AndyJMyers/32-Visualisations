@@ -80,6 +80,7 @@ Copy-Item -LiteralPath (Join-Path $repoRoot "wheel-of-fortune.js") -Destination 
 Copy-Item -LiteralPath (Join-Path $repoRoot "strength.js") -Destination (Join-Path $assetRoot "strength.js") -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "death.js") -Destination (Join-Path $assetRoot "death.js") -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "temperance.js") -Destination (Join-Path $assetRoot "temperance.js") -Force
+Copy-Item -LiteralPath (Join-Path $repoRoot "devil.js") -Destination (Join-Path $assetRoot "devil.js") -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "sandscape.js") -Destination (Join-Path $assetRoot "sandscape.js") -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "android-couture.js") -Destination (Join-Path $assetRoot "android-couture.js") -Force
 
