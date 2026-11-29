@@ -561,7 +561,7 @@ window.TheDevil = (() => {
     c.restore();
     return { ...shot, head, zoom, tongue, eye: shot.macro > .5 ? eye : null };
   }
-  function draw(c, w, h, time, { form = 'orchard', bass = 0, mid = 0, treble = 0 } = {}) {
+  function draw(c, w, h, time, { form = 'orchard', bass = 0, mid = 0, treble = 0, showTitle = true } = {}) {
     const id = Math.max(0, forms.findIndex(([key]) => key === form)), t = Math.max(0, time / 1000), phase = t % 40;
     const s = Math.max(w / 1200, h / 800), X = w / (2 * s), Y = h / (2 * s), p = palettes[id];
     c.save(); c.translate(w / 2, h / 2); c.scale(s, s); c.lineCap = 'round'; c.lineJoin = 'round';
@@ -582,7 +582,7 @@ window.TheDevil = (() => {
     c.globalAlpha = 1 - snake.close;
     c.strokeStyle = p[2] + '48'; c.lineWidth = 1; c.strokeRect(-X + 12, -Y + 12, X * 2 - 24, Y * 2 - 24);
     c.fillStyle = p[2]; c.textAlign = 'center'; c.font = `bold ${Math.min(22, X * .095)}px Georgia`;
-    c.fillText('XV  /  THE DEVIL', 0, -Y * .81);
+    if (showTitle) c.fillText('XV  /  THE DEVIL', 0, -Y * .81);
     c.restore(); return { scene: forms[id][0], phase, innocence: 1 - mood.loss, recovery: mood.recovery, serpent: snake, ...state };
   }
   return { forms, recipes, draw, orchardBeat, moodAt, performerAt, serpentShot };

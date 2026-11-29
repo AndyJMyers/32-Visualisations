@@ -353,7 +353,7 @@ window.DeathArcana = (() => {
     flower(c, -spread * .6, tableY - 3, .55, t, '#dcb5a2');
     return { reprieve, reveal, handover: pass };
   }
-  function draw(c, w, h, time, { form = 'waltz', bass = 0, mid = 0, treble = 0 } = {}) {
+  function draw(c, w, h, time, { form = 'waltz', bass = 0, mid = 0, treble = 0, showTitle = true } = {}) {
     const id = Math.max(0, forms.findIndex(([key]) => key === form)), t = Math.max(0, time / 1000), phase = t % 32;
     const p = palettes[id], s = Math.max(w / 1200, h / 800), X = w / (2 * s), Y = h / (2 * s);
     c.save(); c.translate(w / 2, h / 2); c.scale(s, s); c.lineCap = 'round'; c.lineJoin = 'round';
@@ -370,7 +370,7 @@ window.DeathArcana = (() => {
     c.fillStyle = vignette; c.fillRect(-X, -Y, X * 2, Y * 2);
     c.strokeStyle = p[2] + '48'; c.lineWidth = 1; c.strokeRect(-X + 12, -Y + 12, X * 2 - 24, Y * 2 - 24);
     c.fillStyle = p[2]; c.textAlign = 'center'; c.font = `bold ${Math.min(22, X * .095)}px Georgia`;
-    c.fillText('XIII  /  DEATH', 0, -Y * .81);
+    if (showTitle) c.fillText('XIII  /  DEATH', 0, -Y * .81);
     c.restore();
     return { scene: forms[id][0], phase, ...state };
   }
