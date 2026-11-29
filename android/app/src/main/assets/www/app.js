@@ -120,6 +120,7 @@ autumnVisualOptions.push(['thestar', 'XVII · The Star']);
 autumnVisualOptions.push(['themoon', 'XVIII · The Moon']);
 autumnVisualOptions.push(['thesun', 'XIX · The Sun']);
 autumnVisualOptions.push(['judgement', 'XX · Judgement']);
+autumnVisualOptions.push(['theworld', 'XXI · The World']);
 autumnVisualOptions.push(['doorgunner', 'Door Gunner']);
 autumnVisualOptions.push(['dmtvisions', 'DMT Visions']);
 autumnVisualOptions.push(['bonkingbonobos', 'Bonking Bonobos']);
@@ -152,7 +153,7 @@ const wands = arcanaSuits.find(suit => suit.id === 'wands').visuals;
 wands.unshift(...wands.splice(wands.indexOf('equalizer'), 1));
 const damnedVisuals = arcanaSuits.flatMap(suit => suit.visuals.splice(minorSuitSize));
 damnedVisuals.push('dmtvisions', 'bonkingbonobos', 'sandscape', 'androidcouture', 'doorgunner');
-arcanaSuits.push({ id: 'major', label: 'Major Arcana', visuals: ['thefool', 'themagician', 'thepriestess', 'theempress', 'theemperor', 'thehierophant', 'thelovers', 'thechariot', 'justice', 'thehermit', 'wheeloffortune', 'strength', 'thehangedman', 'death', 'temperance', 'thedevil', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement'] });
+arcanaSuits.push({ id: 'major', label: 'Major Arcana', visuals: ['thefool', 'themagician', 'thepriestess', 'theempress', 'theemperor', 'thehierophant', 'thelovers', 'thechariot', 'justice', 'thehermit', 'wheeloffortune', 'strength', 'thehangedman', 'death', 'temperance', 'thedevil', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld'] });
 arcanaSuits.push({ id: 'damned', label: 'The Damned', visuals: damnedVisuals });
 const allVisualOptions = new Map([...summerVisualOptions, ...autumnVisualOptions].map(([value, label]) => [value, value === 'thefool' ? label : label.replace(/^\d+\s*[·.]\s*/, '')]));
 const visualSourceSeason = new Map([...summerVisualOptions.map(([value]) => [value, 'summer']), ...autumnVisualOptions.map(([value]) => [value, 'autumn'])]);
@@ -262,6 +263,7 @@ function activeAlchemyRecipes() {
   if (visualizerSelect.value === 'themoon') return window.TheMoon.recipes;
   if (visualizerSelect.value === 'thesun') return window.TheSun.recipes;
   if (visualizerSelect.value === 'judgement') return window.Judgement.recipes;
+  if (visualizerSelect.value === 'theworld') return window.TheWorld.recipes;
   if (visualizerSelect.value === 'doorgunner') return window.DoorGunner.recipes;
   if (visualizerSelect.value === 'dmtvisions') return window.DmtVisions.recipes;
   if (visualizerSelect.value === 'bonkingbonobos') return window.BonkingBonobos.recipes;
@@ -377,6 +379,12 @@ function drawAutumnFrame(c, buffer = null) {
   }
   if (visualizerSelect.value === 'doorgunner') {
     window.DoorGunner.draw(c, visualizer.width, visualizer.height, visualSceneTime(true, 0, `doorgunner:${fireworkFormSelect.value}`), {
+      form: fireworkFormSelect.value, bass, mid, treble,
+    });
+    return;
+  }
+  if (visualizerSelect.value === 'theworld') {
+    window.TheWorld.draw(c, visualizer.width, visualizer.height, visualSceneTime(true, 0, `theworld:${fireworkFormSelect.value}`), {
       form: fireworkFormSelect.value, bass, mid, treble,
     });
     return;
@@ -1193,6 +1201,12 @@ const visualizerConfigs = {
     controls: { size: false, count: false, grasp: false, speed: false, theme: false },
     labels: { form: 'Alchemy' },
     forms: window.DoorGunner.forms,
+  },
+  theworld: {
+    ariaLabel: 'The World: a living wreath, nested worlds in dew, a planetary dance, a homecoming and an unfinished map leading to a new beginning',
+    controls: { size: false, count: false, grasp: false, speed: false, theme: false },
+    labels: { form: 'Alchemy' },
+    forms: window.TheWorld.forms,
   },
   judgement: {
     ariaLabel: 'Judgement: the last trumpet, a life review, a resurrection engine, a second morning and pearly gates above a livelier infernal nightclub',
@@ -2687,6 +2701,9 @@ function garageFlywheelValues(wheel, select) {
 }
 
 function alchemyRecipeIndex() {
+  if (visualizerSelect.value === 'theworld') {
+    return Math.max(0, window.TheWorld.forms.findIndex(([id]) => id === fireworkFormSelect.value));
+  }
   if (visualizerSelect.value === 'judgement') {
     return Math.max(0, window.Judgement.forms.findIndex(([id]) => id === fireworkFormSelect.value));
   }
@@ -3473,7 +3490,7 @@ function applyAlchemicalAdjustment(recipeIndex = null) {
   const visualizer = visualizerSelect.value;
   const step = alchemicalStepByVisual[visualizer] || 0;
   const selectedIndex = Number.isInteger(recipeIndex) ? recipeIndex
-    : ['thelovers', 'thechariot', 'justice', 'thehermit', 'thehangedman', 'wheeloffortune', 'strength', 'death', 'temperance', 'thedevil', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'doorgunner'].includes(visualizer) ? alchemyRecipeIndex() + 1
+    : ['thelovers', 'thechariot', 'justice', 'thehermit', 'thehangedman', 'wheeloffortune', 'strength', 'death', 'temperance', 'thedevil', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld', 'doorgunner'].includes(visualizer) ? alchemyRecipeIndex() + 1
     : ['bonkingbonobos', 'sandscape', 'androidcouture'].includes(visualizer) ? alchemyRecipeIndex() + 1
     : ['slitscan', 'schlieren', 'anamorphic', 'bipack', 'gameoflife', 'hearts', 'clubs', 'spades', 'hellstromhive', 'berzerk', 'thefool', 'themagician', 'thepriestess', 'theempress', 'theemperor', 'thehierophant', 'dmtvisions'].includes(visualizer) ? alchemyRecipeIndex() + 1
     : visualizer === "starrynight" || visualizer === "waterlilies" || visualizer === "thescream" || visualizer === "mondrian" || visualizer === "pollocks" || visualizer === "yourcall" || visualizer === "birdseye" || visualizer === "walkegyptian" || visualizer === "romans" || visualizer === "lifestudies" || visualizer === "oldschoolgames" || visualizer === "spaced" || visualizer === "innerspace" || visualizer === "champagnefountain" || visualizer === "puntingwithladies" || visualizer === "shysmiles" || visualizer === "beowulf" || visualizer === "hanselgretel" || visualizer === "opiumeater" || visualizer === "bones" || visualizer === "churchill" || visualizer === "ironlady" || visualizer === "blair" || visualizer === "pnp" || visualizer === "plentyofpuff" ? alchemyRecipeIndex() + 1 : step;
@@ -14394,10 +14411,10 @@ function drawIdleVisualizer() {
 
   if (currentSeason === 'autumn') {
     drawAutumnFrame(canvasContext);
-    if (['berzerk', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'doorgunner'].includes(visualizerSelect.value) && audio.paused && !animationId) {
+    if (['berzerk', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld', 'doorgunner'].includes(visualizerSelect.value) && audio.paused && !animationId) {
       animationId = requestAnimationFrame(() => {
         animationId = 0;
-        if (audio.paused && ['berzerk', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'doorgunner'].includes(visualizerSelect.value)) drawIdleVisualizer();
+        if (audio.paused && ['berzerk', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld', 'doorgunner'].includes(visualizerSelect.value)) drawIdleVisualizer();
       });
     }
   } else if (visualizerSelect.value === "snakeconga") {
