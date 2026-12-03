@@ -157,7 +157,7 @@ window.ComputerBank = (() => {
       const portrait = h > w * 1.1, bw = portrait ? w * .35 : Math.min(w * .17, h * .23), bh = portrait ? Math.min(h * .23, bw * 1.9) : h * .47;
       for (let j = 0; j < 4; j++) { const x = portrait ? w * (.1 + (j % 2) * .47) : w * .08 + j * w * .215, y = portrait ? h * (.17 + Math.floor(j / 2) * .29) : h * .22; tapeDeck(c, x, y, bw, bh, st, p, j); }
       consolePanel(c, w * .2 + Math.sin(st.t * .14) * w * .025, h * (portrait ? .8 : .76), w * .6, h * .12, st, p);
-      text(c, 'BANK 0032  /  OVERNIGHT BATCH', w / 2, h * .13, u * .021, p[3], 'center');
+      if (showTitle) text(c, 'BANK 0032  /  OVERNIGHT BATCH', w / 2, h * .13, u * .021, p[3], 'center');
     } else if (form === 'cards') {
       const cw = Math.min(w * .86, h * 1.1), ch = Math.min(h * .53, cw * .57);
       reader(c, (w - cw) / 2, h * .35, cw, ch, st, p);
@@ -165,13 +165,13 @@ window.ComputerBank = (() => {
     } else if (form === 'printer') {
       const pw = Math.min(w * .79, h * .9), ph = Math.min(h * .68, pw * .75);
       printer(c, (w - pw) / 2, h * .17, pw, ph, st, p);
-      text(c, 'GREEN BAR / CONTINUOUS FORM', w / 2, h * .1, u * .018, p[3], 'center');
+      if (showTitle) text(c, 'GREEN BAR / CONTINUOUS FORM', w / 2, h * .1, u * .018, p[3], 'center');
     } else if (form === 'tapes') {
       const dw = Math.min(w * .4, h * .54), dh = Math.min(h * .73, dw * 1.6);
       for (let j = 0; j < 2; j++) tapeDeck(c, w * (.06 + j * .48), h * .18, dw, dh, st, p, j);
       const transfer = (st.t * .34) % 1;
       for (let j = 0; j < 14; j++) { c.save(); c.globalAlpha = .2 + st.mid * .45; lamp(c, w * (.44 + .1 * ((transfer + j / 14) % 1)), h * .56 + Math.sin(j * .5 + st.t * 2) * u * .016, st.tapeActive ? 1 : .1, p[3], 1 + st.treble); c.restore(); }
-      text(c, 'TAPE TO TAPE   /   READ AFTER WRITE', w / 2, h * .1, u * .018, p[3], 'center');
+      if (showTitle) text(c, 'TAPE TO TAPE   /   READ AFTER WRITE', w / 2, h * .1, u * .018, p[3], 'center');
     } else diskScene(c, w, h, st, p);
     const vignette = c.createRadialGradient(w / 2, h / 2, u * .25, w / 2, h / 2, Math.hypot(w, h) * .55); vignette.addColorStop(0, '#00000000'); vignette.addColorStop(1, '#02081488'); c.fillStyle = vignette; c.fillRect(0, 0, w, h);
     if (showTitle) text(c, 'COMPUTER BANK', w / 2, h * .975, Math.max(10, u * .015), '#cad6c0', 'center');
