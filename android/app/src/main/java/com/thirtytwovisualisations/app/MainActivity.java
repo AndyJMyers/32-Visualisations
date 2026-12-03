@@ -331,15 +331,6 @@ public class MainActivity extends Activity {
         }
 
         InputStream stream = descriptor.createInputStream();
-        long skipped = stream.skip(start);
-        while (skipped < start) {
-            long next = stream.skip(start - skipped);
-            if (next <= 0) {
-                break;
-            }
-            skipped += next;
-        }
-
         Map<String, String> headers = new HashMap<>();
         if (length > 0) {
             long contentLength = end - start + 1;
@@ -347,7 +338,9 @@ public class MainActivity extends Activity {
             if (partial) {
                 headers.put("Content-Range", "bytes " + start + "-" + end + "/" + length);
             }
-            stream = new LimitedInputStream(stream, contentLength);
+            // WebView seeks the supplied stream using the request's Range header.
+            // Start at byte zero, bounded at the requested end, so WebView skips once.
+            stream = new LimitedInputStream(stream, end + 1);
         }
 
         return response(
@@ -396,6 +389,7 @@ public class MainActivity extends Activity {
             } catch (FileNotFoundException error) {
                 return notFound();
             } catch (IOException error) {
+                android.util.Log.w("32VAudio", "Local resource failed: " + uri.getPath(), error);
                 return notFound();
             }
         }
@@ -408,6 +402,18 @@ public class MainActivity extends Activity {
         LimitedInputStream(InputStream source, long remaining) {
             this.source = source;
             this.remaining = remaining;
+        }
+
+        @Override
+        public int available() throws IOException {
+            return (int) Math.min(remaining, source.available());
+        }
+
+        @Override
+        public long skip(long count) throws IOException {
+            long skipped = source.skip(Math.max(0, Math.min(count, remaining)));
+            remaining -= skipped;
+            return skipped;
         }
 
         @Override

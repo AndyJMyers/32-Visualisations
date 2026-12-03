@@ -17,6 +17,9 @@ if (Test-Path -LiteralPath $androidSdk) {
 
 & (Join-Path $PSScriptRoot "sync-android-assets.ps1")
 & $gradleWrapper -p $androidRoot assembleDebug
+if ($LASTEXITCODE -ne 0) {
+  throw "Android debug build failed (exit code $LASTEXITCODE)"
+}
 
 $apk = Join-Path $androidRoot "app\build\outputs\apk\debug\app-debug.apk"
 Write-Host "Built Android debug APK:"

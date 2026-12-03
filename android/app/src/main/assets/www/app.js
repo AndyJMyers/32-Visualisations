@@ -2687,6 +2687,8 @@ let playlistAdvancePending = false;
 let playlistAdvanceRetryTimer = 0;
 let playbackAttemptGeneration = -1;
 let playlistAdvanceFailures = 0;
+let playbackHasProgress = false;
+let playbackPreviousPosition = null;
 let songWheelIndex = -1;
 let songWheelPointerId = null;
 let songWheelLastY = 0;
@@ -3732,6 +3734,11 @@ function setupAudioGraph() {
   }
 }
 
+function restoredPlaybackPosition(position, duration) {
+  if (!Number.isFinite(position) || position <= 0) return 0;
+  return Number.isFinite(duration) && duration > 0 && position >= duration - 3 ? 0 : position;
+}
+
 function loadTrack(index, autoplay = true, resumeAt = null) {
   if (index < 0 || index >= tracks.length) {
     return;
@@ -3749,6 +3756,8 @@ function loadTrack(index, autoplay = true, resumeAt = null) {
   playlistAdvanceFailures = 0;
   playbackGeneration += 1;
   const generation = playbackGeneration;
+  playbackHasProgress = false;
+  playbackPreviousPosition = null;
   if (shouldAutoplay) {
     playbackTransitioning = true;
     continuousPlaybackRequested = true;
@@ -3773,8 +3782,9 @@ function loadTrack(index, autoplay = true, resumeAt = null) {
   if (Number.isFinite(resumeAt) && resumeAt > 0) {
     const applyResumeTime = () => {
       if (generation !== playbackGeneration) return;
-      const safeDuration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : resumeAt + 1;
-      audio.currentTime = Math.min(resumeAt, Math.max(0, safeDuration - 0.8));
+      // Reopening a completed track should start it, not repeatedly seek into its tail.
+      audio.currentTime = restoredPlaybackPosition(resumeAt, audio.duration);
+      playbackPreviousPosition = audio.currentTime;
       timeReadout.textContent = `${formatDuration(audio.currentTime)} / ${formatDuration(audio.duration)}`;
       updateAlchemyProgress();
     };
@@ -3805,6 +3815,7 @@ async function playCurrent() {
 
   const generation = playbackGeneration;
   setupAudioGraph();
+  audio.preload = "auto";
   if (audioContext.state !== "running") {
     // A suspended Web Audio context must not hold up the media element's play request.
     audioContext.resume().catch((error) => console.warn("Audio context resume deferred", error));
@@ -3829,7 +3840,6 @@ async function playCurrent() {
     return;
   }
   clearPlaylistAdvanceRetry();
-  playlistAdvanceFailures = 0;
   playlistAdvancePending = false;
   playbackTransitioning = false;
   setStatus("playing");
@@ -3876,7 +3886,7 @@ async function playLoadedTrackWithRetry(generation = playbackGeneration, options
   } catch (error) {
     if (generation !== playbackGeneration || !continuousPlaybackRequested) return;
     console.warn("Playback start deferred", error);
-    if (isAndroidCarMode && error.name === "PlaybackStartTimeout") {
+    if (isAndroidCarMode && (error.name === "PlaybackStartTimeout" || audio.error)) {
       // A wedged WebView load cannot recover by playing the same resource state again.
       const position = audio.currentTime;
       if (position > 0 && !isAtNaturalTrackEnd()) {
@@ -3935,7 +3945,39 @@ function isAtNaturalTrackEnd() {
   return currentIndex >= 0
     && tracks.length > 0
     && duration > 0
-    && (audio.ended || currentTime >= duration - 0.35);
+    && (audio.ended || (playbackHasProgress && (currentTime >= duration - 0.35
+      || (isAndroidCarMode && audio.paused && currentTime >= duration - 2.5))));
+}
+
+function notePlaybackProgress() {
+  const position = audio.currentTime;
+  if (!audio.paused && Number.isFinite(position) && playbackPreviousPosition !== null
+      && position > playbackPreviousPosition + .05 && position < playbackPreviousPosition + 10) {
+    playbackHasProgress = true;
+    playlistAdvanceFailures = 0;
+  }
+  playbackPreviousPosition = Number.isFinite(position) ? position : null;
+}
+
+function scheduleUnexpectedPlaybackRecovery() {
+  if (!continuousPlaybackRequested || playbackTransitioning || currentIndex < 0) return;
+  if (isAtNaturalTrackEnd()) {
+    handleTrackEnded();
+    return;
+  }
+  // Keep the user's Play intent through WebView decoder pauses, but bound retries.
+  if (++playlistAdvanceFailures > 3) {
+    continuousPlaybackRequested = false;
+    playlistAdvancePending = false;
+    updateAndroidMediaSession(false);
+    setStatus("paused");
+    setAndroidStatus("Android: playback interrupted; tap play to retry");
+    return;
+  }
+  playlistAdvancePending = true;
+  playbackTransitioning = true;
+  setStatus("starting");
+  schedulePlaylistAdvanceRetry(playbackGeneration, 480);
 }
 
 function handleTrackEnded() {
@@ -15820,6 +15862,7 @@ audio.addEventListener("pause", () => {
   }
 
   if (playbackTransitioning || continuousPlaybackRequested) {
+    scheduleUnexpectedPlaybackRecovery();
     updateAndroidMediaSession(true);
     scheduleSessionSave(120);
     return;
@@ -15833,6 +15876,7 @@ audio.addEventListener("pause", () => {
   scheduleSessionSave(120);
 });
 audio.addEventListener("timeupdate", () => {
+  notePlaybackProgress();
   timeReadout.textContent = `${formatDuration(audio.currentTime)} / ${formatDuration(audio.duration)}`;
   updateAlchemyProgress();
   const second = Math.floor(audio.currentTime || 0);
@@ -15847,11 +15891,8 @@ audio.addEventListener("loadedmetadata", () => {
 });
 audio.addEventListener("error", () => {
   const code = audio.error?.code ? ` ${audio.error.code}` : "";
-  playbackTransitioning = false;
-  if (!playlistAdvancePending) {
-    continuousPlaybackRequested = false;
-  }
   setAndroidStatus(`Android: audio error${code}`);
+  scheduleUnexpectedPlaybackRecovery();
 });
 
 window.waveDeckAndroidMediaCommand = (command) => {
