@@ -125,6 +125,7 @@ autumnVisualOptions.push(['girls', 'Girls']);
 autumnVisualOptions.push(['catsdogs', 'Cats and Dogs']);
 autumnVisualOptions.push(['computerbank', 'Computer Bank']);
 autumnVisualOptions.push(['rousseau', 'Rousseau']);
+autumnVisualOptions.push(['pondlife', 'Pond Life']);
 autumnVisualOptions.push(['doorgunner', 'Door Gunner']);
 autumnVisualOptions.push(['dmtvisions', 'DMT Visions']);
 autumnVisualOptions.push(['bonkingbonobos', 'Bonking Bonobos']);
@@ -156,7 +157,7 @@ const minorSuitSize = 14;
 const wands = arcanaSuits.find(suit => suit.id === 'wands').visuals;
 wands.unshift(...wands.splice(wands.indexOf('equalizer'), 1));
 const damnedVisuals = arcanaSuits.flatMap(suit => suit.visuals.splice(minorSuitSize));
-damnedVisuals.push('dmtvisions', 'bonkingbonobos', 'sandscape', 'androidcouture', 'doorgunner', 'girls', 'catsdogs', 'computerbank', 'rousseau');
+damnedVisuals.push('dmtvisions', 'bonkingbonobos', 'sandscape', 'androidcouture', 'doorgunner', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife');
 arcanaSuits.push({ id: 'major', label: 'Major Arcana', visuals: ['thefool', 'themagician', 'thepriestess', 'theempress', 'theemperor', 'thehierophant', 'thelovers', 'thechariot', 'justice', 'thehermit', 'wheeloffortune', 'strength', 'thehangedman', 'death', 'temperance', 'thedevil', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld'] });
 arcanaSuits.push({ id: 'damned', label: 'The Damned', visuals: damnedVisuals });
 const allVisualOptions = new Map([...summerVisualOptions, ...autumnVisualOptions].map(([value, label]) => [value, value === 'thefool' ? label : label.replace(/^\d+\s*[·.]\s*/, '')]));
@@ -246,6 +247,7 @@ function toggleSeason() { setSeason(currentSeason === 'summer' ? 'autumn' : 'sum
 function activeAlchemyRecipes() {
   if (visualizerSelect.value === 'computerbank') return window.ComputerBank.recipes;
   if (visualizerSelect.value === 'rousseau') return window.Rousseau.recipes;
+  if (visualizerSelect.value === 'pondlife') return window.PondLife.recipes;
   if (visualizerSelect.value === 'catsdogs') return window.CatsDogs.recipes;
   if (visualizerSelect.value === 'girls') return window.Girls.recipes;
   if (visualizerSelect.value === 'hellstromhive') return window.HellstromHive.recipes;
@@ -363,6 +365,10 @@ function drawAutumnFrame(c, buffer = null) {
   }
   if (visualizerSelect.value === 'rousseau') {
     window.Rousseau.draw(c, visualizer.width, visualizer.height, visualSceneTime(true, 0, `rousseau:${fireworkFormSelect.value}`), { form: fireworkFormSelect.value, bass, mid, treble });
+    return;
+  }
+  if (visualizerSelect.value === 'pondlife') {
+    window.PondLife.draw(c, visualizer.width, visualizer.height, visualSceneTime(true, 0, `pondlife:${fireworkFormSelect.value}`), { form: fireworkFormSelect.value, bass, mid, treble });
     return;
   }
   if (visualizerSelect.value === 'computerbank') {
@@ -1243,6 +1249,12 @@ const visualizerConfigs = {
     controls: { size: false, count: false, grasp: false, speed: false, theme: false },
     labels: { form: 'Alchemy' },
     forms: window.CatsDogs.forms,
+  },
+  pondlife: {
+    ariaLabel: 'Pond Life: lily-pad frogs, dragonflies, water boatmen, underwater fish and newts, bees among reeds, a fishing heron, geese, swans, visiting deer, foxes and squirrels, and clouds of emerging mayflies',
+    controls: { size: false, count: false, grasp: false, speed: false, theme: false },
+    labels: { form: 'Alchemy' },
+    forms: window.PondLife.forms,
   },
   rousseau: {
     ariaLabel: 'Rousseau: painted jungle foliage, prowling tigers, a sleeping philosopher, flamingo rivers, scarlet processions and moonlit encounters',
@@ -2753,6 +2765,7 @@ function garageFlywheelValues(wheel, select) {
 function alchemyRecipeIndex() {
   if (visualizerSelect.value === 'computerbank') return Math.max(0, window.ComputerBank.forms.findIndex(([id]) => id === fireworkFormSelect.value));
   if (visualizerSelect.value === 'rousseau') return Math.max(0, window.Rousseau.forms.findIndex(([id]) => id === fireworkFormSelect.value));
+  if (visualizerSelect.value === 'pondlife') return Math.max(0, window.PondLife.forms.findIndex(([id]) => id === fireworkFormSelect.value));
   if (visualizerSelect.value === 'catsdogs') return Math.max(0, window.CatsDogs.forms.findIndex(([id]) => id === fireworkFormSelect.value));
   if (visualizerSelect.value === 'girls') return Math.max(0, window.Girls.forms.findIndex(([id]) => id === fireworkFormSelect.value));
   if (visualizerSelect.value === 'theworld') {
@@ -3545,7 +3558,7 @@ function applyAlchemicalAdjustment(recipeIndex = null) {
   const step = alchemicalStepByVisual[visualizer] || 0;
   const selectedIndex = Number.isInteger(recipeIndex) ? recipeIndex
     : ['thelovers', 'thechariot', 'justice', 'thehermit', 'thehangedman', 'wheeloffortune', 'strength', 'death', 'temperance', 'thedevil', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld', 'doorgunner'].includes(visualizer) ? alchemyRecipeIndex() + 1
-    : ['bonkingbonobos', 'sandscape', 'androidcouture', 'girls', 'catsdogs', 'computerbank', 'rousseau'].includes(visualizer) ? alchemyRecipeIndex() + 1
+    : ['bonkingbonobos', 'sandscape', 'androidcouture', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife'].includes(visualizer) ? alchemyRecipeIndex() + 1
     : ['slitscan', 'schlieren', 'anamorphic', 'bipack', 'gameoflife', 'hearts', 'clubs', 'spades', 'hellstromhive', 'berzerk', 'thefool', 'themagician', 'thepriestess', 'theempress', 'theemperor', 'thehierophant', 'dmtvisions'].includes(visualizer) ? alchemyRecipeIndex() + 1
     : visualizer === "starrynight" || visualizer === "waterlilies" || visualizer === "thescream" || visualizer === "mondrian" || visualizer === "pollocks" || visualizer === "yourcall" || visualizer === "birdseye" || visualizer === "walkegyptian" || visualizer === "romans" || visualizer === "lifestudies" || visualizer === "oldschoolgames" || visualizer === "spaced" || visualizer === "innerspace" || visualizer === "champagnefountain" || visualizer === "puntingwithladies" || visualizer === "shysmiles" || visualizer === "beowulf" || visualizer === "hanselgretel" || visualizer === "opiumeater" || visualizer === "bones" || visualizer === "churchill" || visualizer === "ironlady" || visualizer === "blair" || visualizer === "pnp" || visualizer === "plentyofpuff" ? alchemyRecipeIndex() + 1 : step;
   const recipe = activeAlchemyRecipes()[selectedIndex % activeAlchemyRecipes().length];
@@ -14505,10 +14518,10 @@ function drawIdleVisualizer() {
 
   if (currentSeason === 'autumn') {
     drawAutumnFrame(canvasContext);
-    if (['berzerk', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'doorgunner'].includes(visualizerSelect.value) && audio.paused && !animationId) {
+    if (['berzerk', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife', 'doorgunner'].includes(visualizerSelect.value) && audio.paused && !animationId) {
       animationId = requestAnimationFrame(() => {
         animationId = 0;
-        if (audio.paused && ['berzerk', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'doorgunner'].includes(visualizerSelect.value)) drawIdleVisualizer();
+        if (audio.paused && ['berzerk', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife', 'doorgunner'].includes(visualizerSelect.value)) drawIdleVisualizer();
       });
     }
   } else if (visualizerSelect.value === "snakeconga") {
