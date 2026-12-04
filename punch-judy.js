@@ -96,7 +96,7 @@ window.PunchJudy = (() => {
     // The booth's fabric hides the puppeteer's hands and the puppets' lower edges.
     rect(c,bx,by,bw,bh,p[3]);for(let j=0;j<14;j++)rect(c,bx+j*bw/14,by,bw/28,bh,p[2]);
     c.beginPath();c.moveTo(bx-bw*.03,by);c.lineTo(w*.5,by-bh*.12);c.lineTo(bx+bw*1.03,by);c.closePath();c.fillStyle=p[2];c.fill();
-    text(c,'PUNCH & JUDY',w*.5,by+bh*.12,Math.min(bw*.054,u*.032),p[4]);
+    if(options.showTitle!==false)text(c,'PUNCH & JUDY',w*.5,by+bh*.12,Math.min(bw*.054,u*.032),p[4]);
     rect(c,wx,wy,ww,wh,p[4]);
     c.save();c.beginPath();c.rect(wx,wy,ww,wh);c.clip();
     const fx=wx+ww*.36,ox=wx+ww*.61,scale=Math.min(ww/245,wh/145),py=stage+scale*4;
@@ -137,7 +137,7 @@ window.PunchJudy = (() => {
       const x=side<0?wx:wx+ww,reach=ww*(.06+clamp(curtain)*.44);c.beginPath();c.moveTo(x,wy);c.lineTo(x-side*reach,wy);c.quadraticCurveTo(x-side*reach*.4,wy+wh*.45,x-side*ww*.035,stage);c.lineTo(x,stage);c.closePath();c.fillStyle=p[2];c.fill();
     }
     line(c,[[wx,stage],[wx+ww,stage]],p[3],u*.013);line(c,[[wx,wy],[wx+ww,wy]],p[3],u*.009);
-    text(c,'EST. IN THE IMAGINATION',w*.5,by+bh*.82,Math.min(u*.013,bw*.029),p[4]);
+    if(options.showTitle!==false)text(c,'EST. IN THE IMAGINATION',w*.5,by+bh*.82,Math.min(u*.013,bw*.029),p[4]);
     c.restore();
     if(options.showTitle!==false){c.save();c.globalAlpha=.85;rect(c,w*.23,h*.94,w*.54,h*.045,p[4]);c.restore();text(c,'P U N C H   &   J U D Y',w*.5,h*.969,Math.max(11,u*.017),p[3]);}
     return{...s,scene:s.form};
