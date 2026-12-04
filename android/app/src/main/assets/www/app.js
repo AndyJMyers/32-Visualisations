@@ -127,6 +127,7 @@ autumnVisualOptions.push(['computerbank', 'Computer Bank']);
 autumnVisualOptions.push(['rousseau', 'Rousseau']);
 autumnVisualOptions.push(['pondlife', 'Pond Life']);
 autumnVisualOptions.push(['oceandeep', 'Ocean Deep']);
+autumnVisualOptions.push(['punchjudy', 'Punch and Judy']);
 autumnVisualOptions.push(['doorgunner', 'Door Gunner']);
 autumnVisualOptions.push(['dmtvisions', 'DMT Visions']);
 autumnVisualOptions.push(['bonkingbonobos', 'Bonking Bonobos']);
@@ -158,7 +159,7 @@ const minorSuitSize = 14;
 const wands = arcanaSuits.find(suit => suit.id === 'wands').visuals;
 wands.unshift(...wands.splice(wands.indexOf('equalizer'), 1));
 const damnedVisuals = arcanaSuits.flatMap(suit => suit.visuals.splice(minorSuitSize));
-damnedVisuals.push('dmtvisions', 'bonkingbonobos', 'sandscape', 'androidcouture', 'doorgunner', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife', 'oceandeep');
+damnedVisuals.push('dmtvisions', 'bonkingbonobos', 'sandscape', 'androidcouture', 'doorgunner', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife', 'oceandeep', 'punchjudy');
 arcanaSuits.push({ id: 'major', label: 'Major Arcana', visuals: ['thefool', 'themagician', 'thepriestess', 'theempress', 'theemperor', 'thehierophant', 'thelovers', 'thechariot', 'justice', 'thehermit', 'wheeloffortune', 'strength', 'thehangedman', 'death', 'temperance', 'thedevil', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld'] });
 arcanaSuits.push({ id: 'damned', label: 'The Damned', visuals: damnedVisuals });
 const allVisualOptions = new Map([...summerVisualOptions, ...autumnVisualOptions].map(([value, label]) => [value, value === 'thefool' ? label : label.replace(/^\d+\s*[·.]\s*/, '')]));
@@ -250,6 +251,7 @@ function activeAlchemyRecipes() {
   if (visualizerSelect.value === 'rousseau') return window.Rousseau.recipes;
   if (visualizerSelect.value === 'pondlife') return window.PondLife.recipes;
   if (visualizerSelect.value === 'oceandeep') return window.OceanDeep.recipes;
+  if (visualizerSelect.value === 'punchjudy') return window.PunchJudy.recipes;
   if (visualizerSelect.value === 'catsdogs') return window.CatsDogs.recipes;
   if (visualizerSelect.value === 'girls') return window.Girls.recipes;
   if (visualizerSelect.value === 'hellstromhive') return window.HellstromHive.recipes;
@@ -375,6 +377,10 @@ function drawAutumnFrame(c, buffer = null) {
   }
   if (visualizerSelect.value === 'oceandeep') {
     window.OceanDeep.draw(c, visualizer.width, visualizer.height, visualSceneTime(true, 0, `oceandeep:${fireworkFormSelect.value}`), { form: fireworkFormSelect.value, bass, mid, treble });
+    return;
+  }
+  if (visualizerSelect.value === 'punchjudy') {
+    window.PunchJudy.draw(c, visualizer.width, visualizer.height, visualSceneTime(true, 0, `punchjudy:${fireworkFormSelect.value}`), { form: fireworkFormSelect.value, bass, mid, treble });
     return;
   }
   if (visualizerSelect.value === 'computerbank') {
@@ -1255,6 +1261,12 @@ const visualizerConfigs = {
     controls: { size: false, count: false, grasp: false, speed: false, theme: false },
     labels: { form: 'Alchemy' },
     forms: window.CatsDogs.forms,
+  },
+  punchjudy: {
+    ariaLabel: 'Punch and Judy: a family audience watches a music-responsive puppet booth, with Punch, Judy, a baby, sausages, a crocodile, a policeman, a hangman and the devil',
+    controls: { size: false, count: false, grasp: false, speed: false, theme: false },
+    labels: { form: 'Alchemy' },
+    forms: window.PunchJudy.forms,
   },
   oceandeep: {
     ariaLabel: 'Ocean Deep: a continuous journey from a ship and swimmers through freedivers, technical divers and submersibles to bioluminescent depths and the Mariana Trench',
@@ -2779,6 +2791,7 @@ function alchemyRecipeIndex() {
   if (visualizerSelect.value === 'rousseau') return Math.max(0, window.Rousseau.forms.findIndex(([id]) => id === fireworkFormSelect.value));
   if (visualizerSelect.value === 'pondlife') return Math.max(0, window.PondLife.forms.findIndex(([id]) => id === fireworkFormSelect.value));
   if (visualizerSelect.value === 'oceandeep') return Math.max(0, window.OceanDeep.forms.findIndex(([id]) => id === fireworkFormSelect.value));
+  if (visualizerSelect.value === 'punchjudy') return Math.max(0, window.PunchJudy.forms.findIndex(([id]) => id === fireworkFormSelect.value));
   if (visualizerSelect.value === 'catsdogs') return Math.max(0, window.CatsDogs.forms.findIndex(([id]) => id === fireworkFormSelect.value));
   if (visualizerSelect.value === 'girls') return Math.max(0, window.Girls.forms.findIndex(([id]) => id === fireworkFormSelect.value));
   if (visualizerSelect.value === 'theworld') {
@@ -3571,7 +3584,7 @@ function applyAlchemicalAdjustment(recipeIndex = null) {
   const step = alchemicalStepByVisual[visualizer] || 0;
   const selectedIndex = Number.isInteger(recipeIndex) ? recipeIndex
     : ['thelovers', 'thechariot', 'justice', 'thehermit', 'thehangedman', 'wheeloffortune', 'strength', 'death', 'temperance', 'thedevil', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld', 'doorgunner'].includes(visualizer) ? alchemyRecipeIndex() + 1
-    : ['bonkingbonobos', 'sandscape', 'androidcouture', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife', 'oceandeep'].includes(visualizer) ? alchemyRecipeIndex() + 1
+    : ['bonkingbonobos', 'sandscape', 'androidcouture', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife', 'oceandeep', 'punchjudy'].includes(visualizer) ? alchemyRecipeIndex() + 1
     : ['slitscan', 'schlieren', 'anamorphic', 'bipack', 'gameoflife', 'hearts', 'clubs', 'spades', 'hellstromhive', 'berzerk', 'thefool', 'themagician', 'thepriestess', 'theempress', 'theemperor', 'thehierophant', 'dmtvisions'].includes(visualizer) ? alchemyRecipeIndex() + 1
     : visualizer === "starrynight" || visualizer === "waterlilies" || visualizer === "thescream" || visualizer === "mondrian" || visualizer === "pollocks" || visualizer === "yourcall" || visualizer === "birdseye" || visualizer === "walkegyptian" || visualizer === "romans" || visualizer === "lifestudies" || visualizer === "oldschoolgames" || visualizer === "spaced" || visualizer === "innerspace" || visualizer === "champagnefountain" || visualizer === "puntingwithladies" || visualizer === "shysmiles" || visualizer === "beowulf" || visualizer === "hanselgretel" || visualizer === "opiumeater" || visualizer === "bones" || visualizer === "churchill" || visualizer === "ironlady" || visualizer === "blair" || visualizer === "pnp" || visualizer === "plentyofpuff" ? alchemyRecipeIndex() + 1 : step;
   const recipe = activeAlchemyRecipes()[selectedIndex % activeAlchemyRecipes().length];
@@ -14531,10 +14544,10 @@ function drawIdleVisualizer() {
 
   if (currentSeason === 'autumn') {
     drawAutumnFrame(canvasContext);
-    if (['berzerk', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife', 'oceandeep', 'doorgunner'].includes(visualizerSelect.value) && audio.paused && !animationId) {
+    if (['berzerk', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife', 'oceandeep', 'punchjudy', 'doorgunner'].includes(visualizerSelect.value) && audio.paused && !animationId) {
       animationId = requestAnimationFrame(() => {
         animationId = 0;
-        if (audio.paused && ['berzerk', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife', 'oceandeep', 'doorgunner'].includes(visualizerSelect.value)) drawIdleVisualizer();
+        if (audio.paused && ['berzerk', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife', 'oceandeep', 'punchjudy', 'doorgunner'].includes(visualizerSelect.value)) drawIdleVisualizer();
       });
     }
   } else if (visualizerSelect.value === "snakeconga") {

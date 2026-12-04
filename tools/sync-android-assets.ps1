@@ -84,7 +84,7 @@ Copy-Item -LiteralPath (Join-Path $repoRoot "devil.js") -Destination (Join-Path 
 Copy-Item -LiteralPath (Join-Path $repoRoot "sandscape.js") -Destination (Join-Path $assetRoot "sandscape.js") -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "android-couture.js") -Destination (Join-Path $assetRoot "android-couture.js") -Force
 
-foreach ($file in @("tower.js", "star.js", "moon.js", "sun.js", "judgement.js", "the-world.js", "door-gunner.js", "girls.js", "cats-dogs.js", "computer-bank.js", "rousseau.js", "pond-life.js", "ocean-deep.js")) {
+foreach ($file in @("tower.js", "star.js", "moon.js", "sun.js", "judgement.js", "the-world.js", "door-gunner.js", "girls.js", "cats-dogs.js", "computer-bank.js", "rousseau.js", "pond-life.js", "ocean-deep.js", "punch-judy.js")) {
   Copy-Item -LiteralPath (Join-Path $repoRoot $file) -Destination (Join-Path $assetRoot $file) -Force
 }
 
