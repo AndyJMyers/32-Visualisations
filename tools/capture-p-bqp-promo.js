@@ -74,13 +74,7 @@ async function render(square) {
       if (pipeError) throw pipeError;
       const t = frame / fps, index = cues.findLastIndex(cue => t >= cue.start), cue = cues[index], age = t - cue.start;
       if (index !== previous && previous >= 0) oc.drawImage(art, 0, 0);
-      const coverAlpha = Math.max(1-ease((t-3)/1.3), ease((t-68)/1.2));
-      if (coverAlpha > 0) {
-        c.save(); c.globalAlpha=coverAlpha; c.fillStyle='#080e18';c.fillRect(0,0,w,h);
-        const scale=Math.min(w/cover.width,h/cover.height)*(1+.018*Math.sin(t*.2));
-        c.drawImage(cover,(w-cover.width*scale)/2,(h-cover.height*scale)/2,cover.width*scale,cover.height*scale);
-        c.restore();
-      } previous = index;
+      previous = index;
       const [bass, mid, treble] = levels[frame].map((v, i) => clamp(v * gains[i]));
       ac.save();
       const zoom = 1 + .035 * ease(age / 5);
@@ -92,6 +86,13 @@ async function render(square) {
         const f=ease(age/.85); c.save(); c.globalAlpha=1-f; c.drawImage(old,0,0); c.restore();
         c.save(); c.globalAlpha=Math.sin(f*Math.PI)*.8;
         for(let j=0;j<7;j++) { const x=w*(j/6)+(f-.5)*unit*.07;c.beginPath();c.ellipse(x,h*(1-f),unit*(.04+f*.12),unit*(.06+f*.1),0,0,Math.PI*2);c.fillStyle='#8ad5ef44';c.fill(); } c.restore();
+      }
+      const coverAlpha = Math.max(1-ease((t-3)/1.3), ease((t-68)/1.2));
+      if (coverAlpha > 0) {
+        c.save(); c.globalAlpha=coverAlpha; c.fillStyle='#080e18';c.fillRect(0,0,w,h);
+        const scale=Math.min(w/cover.width,h/cover.height)*(1+.018*Math.sin(t*.2));
+        c.drawImage(cover,(w-cover.width*scale)/2,(h-cover.height*scale)/2,cover.width*scale,cover.height*scale);
+        c.restore();
       }
       titles.forEach((title, i) => {
         const age = t - title.at, burst = age - (title.hold || 2.7), burstDuration = title.burstDuration || 2;
