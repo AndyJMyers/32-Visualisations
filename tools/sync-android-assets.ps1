@@ -84,8 +84,13 @@ Copy-Item -LiteralPath (Join-Path $repoRoot "devil.js") -Destination (Join-Path 
 Copy-Item -LiteralPath (Join-Path $repoRoot "sandscape.js") -Destination (Join-Path $assetRoot "sandscape.js") -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "android-couture.js") -Destination (Join-Path $assetRoot "android-couture.js") -Force
 
-foreach ($file in @("tower.js", "star.js", "moon.js", "sun.js", "judgement.js", "the-world.js", "door-gunner.js", "girls.js", "cats-dogs.js", "computer-bank.js", "rousseau.js", "pond-life.js", "ocean-deep.js", "punch-judy.js", "wigan.js", "p-bqp.js", "alexandria.js", "charcoal-lover.js", "system-updates.js", "gradient-squid.js", "vector-battle.js", "cosmos.js")) {
+foreach ($file in @("tower.js", "star.js", "moon.js", "sun.js", "judgement.js", "the-world.js", "door-gunner.js", "girls.js", "cats-dogs.js", "computer-bank.js", "rousseau.js", "pond-life.js", "ocean-deep.js", "punch-judy.js", "wigan.js", "p-bqp.js", "alexandria.js", "charcoal-lover.js", "system-updates.js", "gradient-squid.js", "vector-battle.js", "cosmos.js", "courtesan.js")) {
   Copy-Item -LiteralPath (Join-Path $repoRoot $file) -Destination (Join-Path $assetRoot $file) -Force
 }
+
+Copy-Item -LiteralPath (Join-Path $repoRoot "courtesan-tableaux.js") -Destination (Join-Path $assetRoot "courtesan-tableaux.js") -Force
+Copy-Item -LiteralPath (Join-Path $repoRoot "hearth-and-home.js") -Destination (Join-Path $assetRoot "hearth-and-home.js") -Force
+New-Item -ItemType Directory -Force -Path (Join-Path $assetRoot "art/courtesan") | Out-Null
+Get-ChildItem -LiteralPath (Join-Path $repoRoot "art/courtesan") -File | Copy-Item -Destination (Join-Path $assetRoot "art/courtesan") -Force
 
 Write-Host "Synced web assets into android/app/src/main/assets/www"
