@@ -9,7 +9,7 @@
         document.documentElement.classList.add("android-car");
       }
     </script>
-    <link rel="stylesheet" href="styles.css?v=speed-gears">
+    <link rel="stylesheet" href="styles.css?v=privacy">
   </head>
   <body>
     <svg class="arcana-icon-definitions" aria-hidden="true" focusable="false">
@@ -50,6 +50,7 @@
             <span id="statusText">Stopped</span>
             <strong id="currentTrack">No track loaded</strong>
           </div>
+          <button id="welcomePrivacy" type="button" aria-haspopup="dialog" hidden>Privacy Policy</button>
           <div class="time-cluster" aria-label="Playback progress">
             <div class="alchemy-progress" aria-hidden="true">
               <div id="alchemyProgressFill" class="alchemy-progress-fill"></div>
@@ -174,6 +175,31 @@
           <input id="shuffleToggle" type="checkbox" hidden aria-hidden="true" tabindex="-1">
         </section>
 
+        <dialog id="privacyPolicy" class="settings-catalogue" aria-labelledby="privacyTitle">
+          <article>
+            <header class="settings-header">
+              <h2 id="privacyTitle">Privacy Policy</h2>
+              <form method="dialog"><button class="settings-close" autofocus>Close</button></form>
+            </header>
+            <div class="privacy-copy">
+                <p>Andy J Myers · 32 Visualisations for Android · 13 December 2026</p>
+                <p>Your music stays on your device. 32 Visualisations has no account, ads, analytics or subscription. We do not collect, sell or share your music or listening activity.</p>
+                <h3>Your music folder</h3>
+                <p>You choose a folder using Android. The player remembers read access so it can reopen that folder, list supported files, play your music and turn the sound into pictures. Audio is processed locally, not uploaded. The current title can appear on the lock screen and connected media devices.</p>
+                <h3>What stays on the device</h3>
+                <p>The app saves the folder reference, last track details (including name and path), playback position and preferences in local app storage. It uses Android’s app storage protections. These details help resume playback and are not sent to us. Android may back up and restore app data according to your device and account settings.</p>
+                <h3>Retention and deletion</h3>
+                <p>Saved settings and session details remain until replaced or cleared. Choosing another folder does not necessarily revoke earlier Android folder permissions. To reset the player, open Android Settings, then Apps, 32 Visualisations, Storage and Clear data (or Clear storage). Uninstalling removes local app data and revokes its folder access. Neither action deletes your original music. Manage backups separately in your Android or Google account settings.</p>
+                <h3>Offline playback</h3>
+                <p>The player uses a built-in web view and local audio bridge. The app declares internet access but does not require an online service to play your files. It may keep the device awake during playback.</p>
+                <h3>Purchases and support</h3>
+                <p>Google Play handles purchases under Google’s own terms. We do not receive your payment card details. If you email us, we use your address and message to answer your enquiry, not for marketing. The app is not directed at children.</p>
+                <h3>Privacy enquiries</h3>
+                <p>Andy J Myers · andyjmyers@gmail.com</p>
+            </div>
+          </article>
+        </dialog>
+
         <dialog id="settingsCatalogue" class="settings-catalogue" aria-labelledby="settingsCatalogueTitle">
           <article>
             <header class="settings-header">
@@ -193,6 +219,7 @@
                   <strong id="garageDirectoryName">Choose an audio directory</strong>
                 </div>
                 <button id="settingsFolderButton" class="settings-folder" type="button">Change folder</button>
+                <button id="garagePrivacy" class="settings-folder" type="button" aria-haspopup="dialog">Privacy Policy</button>
                 <label class="garage-native-select">
                   Library order
                   <select id="sortSelect">
@@ -426,7 +453,7 @@
     <script src="clubs.js"></script>
     <script src="spades.js"></script>
     <script src="hellstrom-hive.js"></script>
-    <script src="berzerk.js"></script>
+    <script src="berzerk.js?v=killing-maze"></script>
     <script src="the-fool.js?v=2"></script>
     <script src="the-magician.js"></script>
     <script src="the-priestess.js"></script>
@@ -465,13 +492,13 @@
     <script src="p-bqp.js?v=the-question-is-alive"></script>
     <script src="alexandria.js?v=four-views-one-city"></script>
     <script src="charcoal-lover.js?v=distinct-silhouettes-and-atelier-shadows"></script>
-    <script src="system-updates.js?v=please-do-not-unplug"></script>
+    <script src="system-updates.js?v=update-theatre"></script>
     <script src="gradient-squid.js?v=arms-of-ultramarine"></script>
     <script src="vector-battle.js?v=saucer-countermeasures"></script>
     <script src="cosmos.js?v=waves-particles-possibilities"></script>
     <script src="courtesan.js?v=engaged-gestures"></script>
     <script src="courtesan-tableaux.js?v=live-performance"></script>
     <script src="hearth-and-home.js?v=fireside-ritual"></script>
-    <script src="app.js?v=hearth-and-home"></script>
+    <script src="app.js?v=play-privacy"></script>
   </body>
 </html>

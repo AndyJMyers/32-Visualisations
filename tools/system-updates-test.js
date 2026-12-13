@@ -10,10 +10,15 @@ assert.equal(v.stateAt(65000).progress,100);assert.equal(v.stateAt(70000).progre
 if(process.env.UPDATES_PREVIEW)fs.mkdirSync(process.env.UPDATES_PREVIEW,{recursive:true});
 for(const [w,h]of [[1280,720],[390,844],[1080,1080]]){
  const canvas=createCanvas(w,h),c=canvas.getContext('2d'),distinct=new Set();
+ const fillText=c.fillText.bind(c);
+ let lastText;
+ c.fillText=(label,...args)=>{lastText=label;fillText(label,...args);};
  for(const [form]of v.forms){
   v.draw(c,w,h,1000,{form});const first=canvas.toBuffer('image/png');
   for(const time of [12000,24000,38000,51000,65000,70500]){
-   const state=v.draw(c,w,h,time,{form,bass:.6,mid:.4,treble:.5});assert.equal(state.scene,form);
+   lastText=null;
+   const state=v.draw(c,w,h,time,{form,bass:.6,mid:.4,treble:.5,showTitle:false});assert.equal(state.scene,form);
+   assert.equal(lastText,'32V / UPDATE THEATRE / SIMULATION');
    assert.equal(c.globalAlpha,1);assert.equal(c.getTransform().a,1);assert.ok(!first.equals(canvas.toBuffer('image/png')));
    if(process.env.UPDATES_PREVIEW)fs.writeFileSync(path.join(process.env.UPDATES_PREVIEW,`${form}-${w}-${time}.png`),canvas.toBuffer('image/png'));
   }

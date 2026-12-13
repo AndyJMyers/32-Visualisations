@@ -21,6 +21,8 @@ const mobileTrackValue = document.querySelector("#mobileTrackValue");
 const player = document.querySelector(".player");
 const audio = document.querySelector("#audio");
 const settingsCatalogue = document.querySelector("#settingsCatalogue");
+const privacyPolicy = document.querySelector("#privacyPolicy");
+const welcomePrivacy = document.querySelector("#welcomePrivacy");
 const settingsButton = document.querySelector("#settingsButton");
 const carSettingsButton = document.querySelector("#carSettingsButton");
 const carNightDriveButton = document.querySelector("#carNightDriveButton");
@@ -98,7 +100,7 @@ autumnVisualOptions.push(['hearts', '47 · Hearts']);
 autumnVisualOptions.push(['clubs', '48 · Clubs']);
 autumnVisualOptions.push(['spades', '49 · Spades']);
 autumnVisualOptions.push(['hellstromhive', "50 · Hellstrom's Hive"]);
-autumnVisualOptions.push(['berzerk', '51 · Berzerk']);
+autumnVisualOptions.push(['berzerk', '51 · Love in the Killing Maze']);
 autumnVisualOptions.push(['thefool', '0 · The Fool']);
 autumnVisualOptions.push(['themagician', 'I · The Magician']);
 autumnVisualOptions.push(['thepriestess', 'II · The High Priestess']);
@@ -1549,7 +1551,7 @@ const visualizerConfigs = {
     forms: window.TheFool.forms,
   },
   berzerk: {
-    ariaLabel: 'Berzerk: a neon robot maze with a risky rendezvous that earns a shield',
+    ariaLabel: 'Love in the Killing Maze: a neon robot maze with a risky rendezvous that earns a shield',
     controls: { size: false, count: false, grasp: false, speed: true, theme: false },
     labels: { form: 'Alchemy', speed: 'Arcade pace' },
     forms: window.Berzerk.forms,
@@ -2598,6 +2600,7 @@ function renderTracks() {
 }
 
 function setControlsEnabled(enabled) {
+  welcomePrivacy.hidden = !isAndroidCarMode || enabled;
   [
     previousButton,
     playButton,
@@ -4441,6 +4444,8 @@ async function loadPreferredLibrary() {
     restoreTrackFromSession(restoredSession);
     return;
   }
+  // An empty Android library is not a request for the desktop server's tracks.
+  if (isAndroidCarMode) return;
 
   if (restoredSession?.librarySource === "directory-handle") {
     const opened = await openRememberedDirectory();
@@ -15995,6 +16000,12 @@ settingsFolderButton.addEventListener("click", openLibraryPicker);
 settingsButton.addEventListener("click", openSettingsCatalogue);
 carSettingsButton.addEventListener("pointerdown", (event) => event.stopPropagation());
 carSettingsButton.addEventListener("click", openSettingsCatalogue);
+for (const button of [welcomePrivacy, document.querySelector("#garagePrivacy")]) {
+  button.addEventListener("click", () => {
+    privacyPolicy.showModal();
+    privacyPolicy.querySelector("article").scrollTop = 0;
+  });
+}
 carNightDriveButton.addEventListener("pointerdown", (event) => event.stopPropagation());
 carNightDriveButton.addEventListener("click", () => setNightDrive(!nightDriveEnabled, { save: true }));
 closeSettingsButton.addEventListener("click", closeSettingsCatalogue);
@@ -16102,6 +16113,7 @@ function handleGlobalKey(event) {
   const tagName = event.target.tagName.toLowerCase();
   const isEditingTarget = tagName === "input" || tagName === "select" || tagName === "textarea";
 
+  if (privacyPolicy.open) return;
   if (lowerKey === "h" && !isAndroidCarMode && !isEditingTarget && !event.repeat
     && !event.altKey && !event.ctrlKey && !event.metaKey) {
     event.preventDefault();

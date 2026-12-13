@@ -1,5 +1,5 @@
 window.Berzerk = (() => {
-  const forms = [['vector', 'Vector Lockdown'], ['lounge', 'Marvin: Existential Crisis'], ['amber', 'Robby: Forbidden Circuit'], ['terminator', 'Terminator: Chrome Patrol']];
+  const forms = [['vector', 'Vector Lockdown'], ['lounge', 'Sigh-9: Existential Crisis'], ['amber', 'Valvebert: Forbidden Circuit'], ['terminator', 'Chrome Reaper: Last Patrol']];
   const palettes = [['#050911', '#446fff', '#89ffbc', '#ff665c', '#ff8fd4'], ['#180717', '#ae539a', '#ffe4a0', '#ff654c', '#ff9eee'], ['#140e04', '#ab731f', '#ffe498', '#ff5739', '#f7a7ff'], ['#0b1118', '#526a82', '#9effdd', '#ff494e', '#ffa49d']];
   const recipes = forms.map(([, name], form) => ({ name, form, theme: 0, speed: 1, size: 1, count: 8, grasp: .4, smiles: 1, insanity: .6 }));
   const rooms = [
@@ -375,9 +375,9 @@ window.Berzerk = (() => {
       label('1-UP', x + .035, y + .035, .34, bg);
       label('1-UP', x, y, .34, Math.floor(age / 3) % 2 ? pink : '#fff4c0');
     }
-    label('BERZERK', columns / 2, .66, .37, hero);
+    label('KILLING MAZE', columns / 2, .66, .37, hero);
     label('SECTOR ' + (s.number + 1) + '   ' + String(s.score).padStart(5, '0'), columns - .25, .66, .31, hero, 'right');
-    const patrol = ['EXTERMINATORS ACTIVE', 'MARVIN: OH, NOT AGAIN', 'ROBBY: PATROL PROTOCOL', 'TERMINATOR: TARGET ACQUIRED'];
+    const patrol = ['EXTERMINATORS ACTIVE', 'SIGH-9: OH, NOT AGAIN', 'VALVEBERT: PATROL PROTOCOL', 'CHROME REAPER: TARGET ACQUIRED'];
     const status = s.lost ? 'SIGNAL LOST' : s.lock ? 'RENDEZVOUS / OFFLINE ' + (s.lock * step).toFixed(1) + 's'
       : s.shield ? 'SHIELD ONLINE' : !s.used && distance(s.player, s.partner) <= 1 ? 'RENDEZVOUS AVAILABLE' : patrol[cast];
     label(status, columns / 2, rows - .3, .32, s.lock ? pink : s.lost ? danger : hero);

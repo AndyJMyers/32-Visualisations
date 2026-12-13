@@ -34,7 +34,7 @@ Equaliser; Fireworks; Pac Dance; Cephalopod Mind; Disco Jive; Glitter Fall; Butt
 
 The 27 visualisations outside the two decks have a collection of their own.
 
-Dawn Cobweb; Lingerie; Android Chicks; Boiling Pot; Hearts; Romans; Old School Games; Game of Life; Clubs; Berzerk; Ralph’s Last Watch; Hansel & Gretel; Punting with Ladies; Busy as a bee; Kola Superdeep Borehole; Monkey Business; Orbital; Spades; Hellstrom's Hive; Starry Night; Walk like an Egyptian; Space-Time Warp; Wormhole; Slit-Scan Photography; Schlieren Photography; Anamorphic Squeeze; Bipack Processing.
+Dawn Cobweb; Lingerie; Android Chicks; Boiling Pot; Hearts; Romans; Old School Games; Game of Life; Clubs; Love in the Killing Maze; Ralph’s Last Watch; Hansel & Gretel; Punting with Ladies; Busy as a bee; Kola Superdeep Borehole; Monkey Business; Orbital; Spades; Hellstrom's Hive; Starry Night; Walk like an Egyptian; Space-Time Warp; Wormhole; Slit-Scan Photography; Schlieren Photography; Anamorphic Squeeze; Bipack Processing.
 
 ## Switching Scenes
 

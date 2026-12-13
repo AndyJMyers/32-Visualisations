@@ -150,8 +150,12 @@ window.SystemUpdates = (() => {
       const color=s.stage==='complete'?'#215b48':s.stage==='restart'?'#bdcec9':s.form==='eula'?p[1]:s.form==='hr'?p[3]:p[2];
       text(c,'SYSTEM UPDATES',w*.5,h*.055,Math.max(16,u*.032),color,'center',w*.9);
       text(c,forms.find(([id])=>id===s.form)[1],w*.5,h*.09,Math.max(11,u*.018),color,'center',w*.88);
-      text(c,'32V / UPDATE THEATRE',w*.5,h*.985,Math.max(9,u*.011),color,'center',w*.88);
     }
+    // Keep the fiction clear even with titles off and during the final blackout.
+    const size=Math.max(13,Math.min(32,u*.034)),band=Math.ceil(size*1.85);
+    rect(c,0,h-band,w,band,'#0b1021');
+    rect(c,0,h-band,w,2,'#70ead3');
+    text(c,'32V / UPDATE THEATRE / SIMULATION',w*.5,h-band*.31,size,'#abffef','center',w*.94);
     c.restore();return{...s,scene:s.form};
   }
   return{forms,recipes,stateAt,draw};

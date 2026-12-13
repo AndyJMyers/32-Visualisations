@@ -963,6 +963,34 @@ h1 {
   line-height: 1.5;
 }
 
+#welcomePrivacy {
+  padding: 6px 8px;
+  min-height: 44px;
+  font-size: .78rem;
+  white-space: nowrap;
+  color: #92f3d2;
+}
+
+#welcomePrivacy:not([hidden]) + .time-cluster {
+  display: none;
+}
+
+.privacy-copy {
+  padding: 4px 20px 20px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.privacy-copy h3 {
+  color: #92f3d2;
+  margin-bottom: 0;
+  font-size: 1.05rem;
+}
+
+.privacy-copy h3 + p {
+  margin-top: 4px;
+}
+
 .settings-about p {
   margin: 0;
 }

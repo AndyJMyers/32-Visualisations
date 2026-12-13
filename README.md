@@ -78,7 +78,7 @@ That means few controls, large targets, no account ceremony, no fiddly in-car se
 - Reveals The Garage's discreet `*` alongside the Android track picker, keeping detailed settings outside the driving controls.
 - Keeps your music local.
 
-The four Minor Arcana suits have 14 visualisations each. Cups gathers fluid, intimate and dreamlike scenes; Swords holds conflict, tension and puzzles; Pentacles leans into craft, nature and material life; Wands brings spectacle, play and unruly energy. **Major Arcana** opens with **0 · The Fool**, the first of 22 planned cards. **The Damned** is home to the other 27 visualisations, from Berzerk to Wormhole. See the [full collection guide](docs/ARCANA.md).
+The four Minor Arcana suits have 14 visualisations each. Cups gathers fluid, intimate and dreamlike scenes; Swords holds conflict, tension and puzzles; Pentacles leans into craft, nature and material life; Wands brings spectacle, play and unruly energy. **Major Arcana** opens with **0 · The Fool**, the first of 22 planned cards. **The Damned** is home to the other 27 visualisations, from Love in the Killing Maze to Wormhole. See the [full collection guide](docs/ARCANA.md).
 
 ### Autumn Collection
 

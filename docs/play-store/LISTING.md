@@ -14,7 +14,7 @@ Your music. 84 visualisations. Six collections. No extra charge.
 
 32 Visualisations is a boutique Android music player for people who own their music and want it to look as good as it sounds. The collection has grown to more than twice its original 32 visualisations, with the expanded set included at no extra charge.
 
-Explore 84 music-responsive worlds across six collections. Cups, Swords, Pentacles and Wands each hold 14 visualisations. Major Arcana begins with The Fool, and The Damned gathers 27 more, from the neon robot maze of Berzerk to the shifting colours of Wormhole. Choose your own music folder and watch your files drive colour, motion and story. Once installed and pointed at music, the player works offline: no streaming account, subscription or rented library.
+Explore 84 music-responsive worlds across six collections. Cups, Swords, Pentacles and Wands each hold 14 visualisations. Major Arcana begins with The Fool, and The Damned gathers 27 more, from the neon robot maze of Love in the Killing Maze to the shifting colours of Wormhole. Choose your own music folder and watch your files drive colour, motion and story. Once installed and pointed at music, the player works offline: no streaming account, subscription or rented library.
 
 Paintings move, strange journeys unfold, and machines come alive. Alchemy variations change the colour, mood or behaviour of a scene. A quick sweep reveals the next visualisation without interrupting the song, and the player skips the effect when reduced motion is enabled.
 
@@ -44,7 +44,7 @@ You do not have to be entirely normal to enjoy it, and that is rather the point.
 
 1. Actual Android player with the Arcana collection control visible.
 2. The Fool with **Major Arcana** visible on the collection control.
-3. Berzerk or Wormhole with **The Damned** visible on the collection control.
+3. Love in the Killing Maze or Wormhole with **The Damned** visible on the collection control.
 4. Compact Android track picker with both dials and the song list visible.
 5. Contrasting scenes from the Minor Arcana and their Alchemy variations, captured in the app.
 6. Local folder selection and The Garage if room remains.
