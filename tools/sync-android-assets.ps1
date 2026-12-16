@@ -90,6 +90,7 @@ foreach ($file in @("tower.js", "star.js", "moon.js", "sun.js", "judgement.js", 
 
 Copy-Item -LiteralPath (Join-Path $repoRoot "courtesan-tableaux.js") -Destination (Join-Path $assetRoot "courtesan-tableaux.js") -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "hearth-and-home.js") -Destination (Join-Path $assetRoot "hearth-and-home.js") -Force
+Copy-Item -LiteralPath (Join-Path $repoRoot "hidden-in-plain-sight.js") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "barry-seal.js") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "space-hopper.js") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "space-hopper-sky.png") -Destination $assetRoot -Force
