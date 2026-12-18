@@ -1,8 +1,20 @@
 # 32 Visualisations
 
-> **84 visualisations in the GitHub build: four suits, Major Arcana, and The Damned.**
+> **136 visualisations in the GitHub build: four suits, Major Arcana, and The Damned.**
 
 **Your music. Local. Offline. One fair price. Turned all the way up.**
+
+## 136. Tattoo Titillation
+
+*Portola Drive (The Long Way Down)* · The Moonlight Cut
+
+[![Watch Tattoo Titillation on YouTube: a woman looks over her shoulder above a gold-eyed lion tattoo](docs/marketing/tattoo-titillation-poster.jpg)](https://www.youtube.com/watch?v=P3uXmXTt718)
+
+An exploration of ink, skin, desire and the art of looking.
+
+**[Watch the film on YouTube](https://www.youtube.com/watch?v=P3uXmXTt718)** · **[Download the original Full HD film](https://github.com/AndyJMyers/32-Visualisations/releases/download/film-136-tattoo-titillation/136-Portola-Drive-Moonlight-Landscape.mp4)** (MP4, 166 MiB, 4:45)
+
+*32 Visualisations. Reports of further development remain entirely unsubstantiated.*
 
 ![32 Visualisations hero artwork](docs/play-store/pitch/github-hero-1600x600.png)
 
