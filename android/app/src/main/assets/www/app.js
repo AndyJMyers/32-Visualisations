@@ -147,6 +147,7 @@ autumnVisualOptions.push(['hidden', 'Hidden in Plain Sight']);
 autumnVisualOptions.push(['deathstar', 'Death Star']);
 autumnVisualOptions.push(['russia', 'Russia']);
 autumnVisualOptions.push(['dinosaurs', 'Dinosaurs']);
+autumnVisualOptions.push(['masterplans', 'Vision Masterplans']);
 autumnVisualOptions.push(['doorgunner', 'Door Gunner']);
 autumnVisualOptions.push(['dmtvisions', 'DMT Visions']);
 autumnVisualOptions.push(['bonkingbonobos', 'Bonking Bonobos']);
@@ -190,6 +191,7 @@ damnedVisuals.push('hidden');
 damnedVisuals.push('deathstar');
 damnedVisuals.push('russia');
 damnedVisuals.push('dinosaurs');
+damnedVisuals.push('masterplans');
 arcanaSuits.push({ id: 'major', label: 'Major Arcana', visuals: ['thefool', 'themagician', 'thepriestess', 'theempress', 'theemperor', 'thehierophant', 'thelovers', 'thechariot', 'justice', 'thehermit', 'wheeloffortune', 'strength', 'thehangedman', 'death', 'temperance', 'thedevil', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld'] });
 arcanaSuits.push({ id: 'damned', label: 'The Damned', visuals: damnedVisuals });
 const allVisualOptions = new Map([...summerVisualOptions, ...autumnVisualOptions].map(([value, label]) => [value, value === 'thefool' ? label : label.replace(/^\d+\s*[·.]\s*/, '')]));
@@ -292,6 +294,7 @@ function activeAlchemyRecipes() {
   if (visualizerSelect.value === 'cosmos') return window.Cosmos.recipes;
   if (visualizerSelect.value === 'courtesan') return window.Courtesan.recipes;
   if (visualizerSelect.value === 'hearthhome') return window.HearthAndHome.recipes;
+  if (visualizerSelect.value === 'masterplans') return window.Masterplans.recipes;
   if (visualizerSelect.value === 'dinosaurs') return window.Dinosaurs.recipes;
   if (visualizerSelect.value === 'russia') return window.Russia.recipes;
   if (visualizerSelect.value === 'deathstar') return window.DeathStar.recipes;
@@ -448,6 +451,10 @@ function drawAutumnFrame(c, buffer = null) {
   }
   if (visualizerSelect.value === 'systemupdates') {
     window.SystemUpdates.draw(c, visualizer.width, visualizer.height, visualSceneTime(true, 0, `systemupdates:${fireworkFormSelect.value}`), { form: fireworkFormSelect.value, bass, mid, treble });
+    return;
+  }
+  if (visualizerSelect.value === 'masterplans') {
+    window.Masterplans.draw(c, visualizer.width, visualizer.height, visualSceneTime(true, 0, `masterplans:${fireworkFormSelect.value}`), { form: fireworkFormSelect.value, bass, mid, treble });
     return;
   }
   if (visualizerSelect.value === 'dinosaurs') {
@@ -1418,6 +1425,12 @@ const visualizerConfigs = {
     controls: { size: false, count: false, grasp: false, speed: false, theme: false },
     labels: { form: 'Alchemy' },
     forms: window.Cosmos.forms,
+  },
+  masterplans: {
+    ariaLabel: 'Vision Masterplans: blueprints, revolution, flight paths and wartime maps',
+    controls: { size: false, count: false, grasp: false, speed: false, theme: false },
+    labels: { form: 'Alchemy' },
+    forms: window.Masterplans.forms,
   },
   dinosaurs: {
     ariaLabel: 'Dinosaurs: herds, hunts, hatchlings and prehistoric flight',
@@ -3020,6 +3033,7 @@ function alchemyRecipeIndex() {
   if (visualizerSelect.value === 'cosmos') return Math.max(0, window.Cosmos.forms.findIndex(([id]) => id === fireworkFormSelect.value));
   if (visualizerSelect.value === 'courtesan') return Math.max(0, window.Courtesan.forms.findIndex(([id]) => id === fireworkFormSelect.value));
   if (visualizerSelect.value === 'hearthhome') return Math.max(0, window.HearthAndHome.forms.findIndex(([id]) => id === fireworkFormSelect.value));
+  if (visualizerSelect.value === 'masterplans') return Math.max(0, window.Masterplans.forms.findIndex(([id]) => id === fireworkFormSelect.value));
   if (visualizerSelect.value === 'dinosaurs') return Math.max(0, window.Dinosaurs.forms.findIndex(([id]) => id === fireworkFormSelect.value));
   if (visualizerSelect.value === 'russia') return Math.max(0, window.Russia.forms.findIndex(([id]) => id === fireworkFormSelect.value));
   if (visualizerSelect.value === 'deathstar') return Math.max(0, window.DeathStar.forms.findIndex(([id]) => id === fireworkFormSelect.value));
@@ -3819,7 +3833,7 @@ function applyAlchemicalAdjustment(recipeIndex = null) {
   const step = alchemicalStepByVisual[visualizer] || 0;
   const selectedIndex = Number.isInteger(recipeIndex) ? recipeIndex
     : ['thelovers', 'thechariot', 'justice', 'thehermit', 'thehangedman', 'wheeloffortune', 'strength', 'death', 'temperance', 'thedevil', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld', 'doorgunner'].includes(visualizer) ? alchemyRecipeIndex() + 1
-    : ['bonkingbonobos', 'sandscape', 'androidcouture', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife', 'oceandeep', 'punchjudy', 'wigan', 'pbqp', 'alexandria', 'charcoallover', 'systemupdates', 'gradientsquid', 'vectorbattle', 'cosmos', 'courtesan', 'hearthhome', 'dinosaurs', 'russia', 'deathstar', 'hidden', 'barryseal', 'spacehopper', 'projectionist'].includes(visualizer) ? alchemyRecipeIndex() + 1
+    : ['bonkingbonobos', 'sandscape', 'androidcouture', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife', 'oceandeep', 'punchjudy', 'wigan', 'pbqp', 'alexandria', 'charcoallover', 'systemupdates', 'gradientsquid', 'vectorbattle', 'cosmos', 'courtesan', 'hearthhome', 'masterplans', 'dinosaurs', 'russia', 'deathstar', 'hidden', 'barryseal', 'spacehopper', 'projectionist'].includes(visualizer) ? alchemyRecipeIndex() + 1
     : ['slitscan', 'schlieren', 'anamorphic', 'bipack', 'gameoflife', 'hearts', 'clubs', 'spades', 'hellstromhive', 'berzerk', 'thefool', 'themagician', 'thepriestess', 'theempress', 'theemperor', 'thehierophant', 'dmtvisions'].includes(visualizer) ? alchemyRecipeIndex() + 1
     : visualizer === "starrynight" || visualizer === "waterlilies" || visualizer === "thescream" || visualizer === "mondrian" || visualizer === "pollocks" || visualizer === "yourcall" || visualizer === "birdseye" || visualizer === "walkegyptian" || visualizer === "romans" || visualizer === "lifestudies" || visualizer === "oldschoolgames" || visualizer === "spaced" || visualizer === "innerspace" || visualizer === "champagnefountain" || visualizer === "puntingwithladies" || visualizer === "shysmiles" || visualizer === "beowulf" || visualizer === "hanselgretel" || visualizer === "opiumeater" || visualizer === "bones" || visualizer === "churchill" || visualizer === "ironlady" || visualizer === "blair" || visualizer === "pnp" || visualizer === "plentyofpuff" ? alchemyRecipeIndex() + 1 : step;
   const recipe = activeAlchemyRecipes()[selectedIndex % activeAlchemyRecipes().length];
@@ -14781,10 +14795,10 @@ function drawIdleVisualizer() {
 
   if (currentSeason === 'autumn') {
     drawAutumnFrame(canvasContext);
-    if (['berzerk', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife', 'oceandeep', 'punchjudy', 'wigan', 'pbqp', 'alexandria', 'charcoallover', 'systemupdates', 'gradientsquid', 'vectorbattle', 'cosmos', 'courtesan', 'hearthhome', 'dinosaurs', 'russia', 'deathstar', 'hidden', 'barryseal', 'spacehopper', 'projectionist', 'doorgunner'].includes(visualizerSelect.value) && audio.paused && !animationId) {
+    if (['berzerk', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife', 'oceandeep', 'punchjudy', 'wigan', 'pbqp', 'alexandria', 'charcoallover', 'systemupdates', 'gradientsquid', 'vectorbattle', 'cosmos', 'courtesan', 'hearthhome', 'masterplans', 'dinosaurs', 'russia', 'deathstar', 'hidden', 'barryseal', 'spacehopper', 'projectionist', 'doorgunner'].includes(visualizerSelect.value) && audio.paused && !animationId) {
       animationId = requestAnimationFrame(() => {
         animationId = 0;
-        if (audio.paused && ['berzerk', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife', 'oceandeep', 'punchjudy', 'wigan', 'pbqp', 'alexandria', 'charcoallover', 'systemupdates', 'gradientsquid', 'vectorbattle', 'cosmos', 'courtesan', 'hearthhome', 'dinosaurs', 'russia', 'deathstar', 'hidden', 'barryseal', 'spacehopper', 'projectionist', 'doorgunner'].includes(visualizerSelect.value)) drawIdleVisualizer();
+        if (audio.paused && ['berzerk', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife', 'oceandeep', 'punchjudy', 'wigan', 'pbqp', 'alexandria', 'charcoallover', 'systemupdates', 'gradientsquid', 'vectorbattle', 'cosmos', 'courtesan', 'hearthhome', 'masterplans', 'dinosaurs', 'russia', 'deathstar', 'hidden', 'barryseal', 'spacehopper', 'projectionist', 'doorgunner'].includes(visualizerSelect.value)) drawIdleVisualizer();
       });
     }
   } else if (visualizerSelect.value === "snakeconga") {
