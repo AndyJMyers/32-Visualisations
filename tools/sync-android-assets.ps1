@@ -95,6 +95,7 @@ Copy-Item -Path (Join-Path $repoRoot "zero-*.jpg") -Destination $assetRoot -Forc
 Copy-Item -LiteralPath (Join-Path $repoRoot "tattoos.js") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "storyzero.js") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "longestnight.js") -Destination $assetRoot -Force
+Copy-Item -LiteralPath (Join-Path $repoRoot "wingsuit.js") -Destination $assetRoot -Force
 Copy-Item -Path (Join-Path $repoRoot "vision-masterplans.*") -Destination $assetRoot -Force
 Copy-Item -Path (Join-Path $repoRoot "dinosaurs.*") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "russia.js") -Destination $assetRoot -Force
