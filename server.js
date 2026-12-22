@@ -29,6 +29,7 @@ const audioMimeTypes = {
 
 const mimeTypes = {
   ".jpg": "image/jpeg",
+  ".webp": "image/webp",
   ".png": "image/png",
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
