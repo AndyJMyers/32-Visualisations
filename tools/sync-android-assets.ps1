@@ -99,7 +99,9 @@ Copy-Item -LiteralPath (Join-Path $repoRoot "wingsuit.js") -Destination $assetRo
 Copy-Item -LiteralPath (Join-Path $repoRoot "carol.js") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "quiet-patch.js") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "ice-pick.js") -Destination $assetRoot -Force
+Copy-Item -LiteralPath (Join-Path $repoRoot "sunday.js") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "ice-pick.webp") -Destination $assetRoot -Force
+Copy-Item -LiteralPath (Join-Path $repoRoot "sunday.png") -Destination $assetRoot -Force
 Copy-Item -Path (Join-Path $repoRoot "vision-masterplans.*") -Destination $assetRoot -Force
 Copy-Item -Path (Join-Path $repoRoot "dinosaurs.*") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "russia.js") -Destination $assetRoot -Force
