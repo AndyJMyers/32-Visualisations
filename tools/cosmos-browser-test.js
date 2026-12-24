@@ -8,7 +8,7 @@ const {chromium}=require('playwright');
    if(mobile)await context.addInitScript(()=>{window.AndroidWaveDeck={};});
    const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
    await page.clock.install();await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
-   await page.evaluate(()=>setArcanaSuit('damned'));await page.locator('#visualizerSelect').selectOption('cosmos',{force:true});
+   await page.evaluate(()=>setArcanaSuit('sublimed'));await page.locator('#visualizerSelect').selectOption('cosmos',{force:true});
    assert.equal(await page.locator('#fireworkFormSelect option').count(),6);
    await page.evaluate(()=>{const draw=Cosmos.draw;window.cosmosFrames=[];Cosmos.draw=(...args)=>{const s=draw(...args);cosmosFrames.push(s.t);return s;};});
    await page.clock.runFor(600);assert.ok(await page.evaluate(()=>cosmosFrames.length>5&&cosmosFrames.at(-1)>cosmosFrames[0]));

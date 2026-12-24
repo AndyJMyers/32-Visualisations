@@ -1,6 +1,6 @@
 # 32 Visualisations
 
-> **136 visualisations in the GitHub build: four suits, Major Arcana, and The Damned.**
+> **145 visualisations in the GitHub build: four suits, Major Arcana, The Damned and The Sublimed.**
 
 **Your music. Local. Offline. One fair price. Turned all the way up.**
 
@@ -52,7 +52,7 @@ No streaming account. No subscription. No bundled catalogue pretending to know y
 
 ![Autumn moving exhibition: Starry Night, The Scream, Old School Games and Beowulf](docs/images/autumn-gallery/autumn-exhibition.png)
 
-The four suits now sit alongside **Major Arcana** and **The Damned**. The groupings are moods, not rankings. Paintings move. Myths misbehave. Arcades light up. [Walk through the visual exhibition](#autumn-collection).
+The four suits now sit alongside **Major Arcana**, **The Damned** and **The Sublimed**. The groupings are moods, not rankings. Paintings move. Myths misbehave. Arcades light up. [Walk through the visual exhibition](#autumn-collection).
 
 ## No Cloud. No Account. No Alibi.
 
@@ -81,7 +81,7 @@ That means few controls, large targets, no account ceremony, no fiddly in-car se
 - Plays local audio files from a folder on your Android device.
 - Works without internet connectivity once installed.
 - Supports `.wav`, `.mp3`, `.m4a`, `.aac`, `.flac`, `.ogg`, and `.opus`.
-- Includes **84** audio-reactive visualisations in the GitHub build, across six collections.
+- Includes **145** audio-reactive visualisations in the GitHub build, across seven collections.
 - Runs as a desktop browser app or an offline-first Android WebView app.
 - Offers car-style Android controls for play/pause, previous/next track, next visualisation, `Arcana`, `Alchemy`, and `Speed`.
 - Uses `Alchemy` to apply artistically chosen visual settings.
@@ -90,7 +90,7 @@ That means few controls, large targets, no account ceremony, no fiddly in-car se
 - Reveals The Garage's discreet `*` alongside the Android track picker, keeping detailed settings outside the driving controls.
 - Keeps your music local.
 
-The four Minor Arcana suits have 14 visualisations each. Cups gathers fluid, intimate and dreamlike scenes; Swords holds conflict, tension and puzzles; Pentacles leans into craft, nature and material life; Wands brings spectacle, play and unruly energy. **Major Arcana** opens with **0 · The Fool**, the first of 22 planned cards. **The Damned** is home to the other 27 visualisations, from Love in the Killing Maze to Wormhole. See the [full collection guide](docs/ARCANA.md).
+The four Minor Arcana suits have 14 visualisations each. Cups gathers fluid, intimate and dreamlike scenes; Swords holds conflict, tension and puzzles; Pentacles leans into craft, nature and material life; Wands brings spectacle, play and unruly energy. **Major Arcana** runs from **0 · The Fool** to **XXI · The World**. Beyond the tarot, **The Damned** has 33 visualisations and **The Sublimed** has 34. See the [full collection guide](docs/ARCANA.md).
 
 ### Autumn Collection
 
@@ -244,7 +244,7 @@ The app opens ready for your own local music. Use Android's folder picker to cho
 Desktop:
 
 - `Play/Pause`, `Prev`, and `Next` handle the library.
-- `Arcana` cycles Cups, Swords, Pentacles, Wands, Major Arcana and The Damned without changing the music.
+- `Arcana` cycles Cups, Swords, Pentacles, Wands, Major Arcana, The Damned and The Sublimed without changing the music.
 - `Up` and `Down` move through visualisations.
 - `Left` and `Right` move through tracks.
 - `F` or `F4` toggles the visual stage.
@@ -263,7 +263,7 @@ When you change visuals in the GitHub build, the outgoing scene sweeps left behi
 
 ## Available Now
 
-The Android app is live on Google Play as a one-off purchase. The 84-visual catalogue, six-collection layout and scene sweep described here are from GitHub, not a claim about what is already live on Play.
+The Android app is live on Google Play as a one-off purchase. The 145-visual catalogue, seven-collection layout and scene sweep described here are from GitHub, not a claim about what is already live on Play.
 
 If you enjoyed this, why not gain merit in this life by [buying this holy man a pint of mead or ale](https://buy.stripe.com/5kQ5kDcX8cwc52J70rds400), according to your purse?
 

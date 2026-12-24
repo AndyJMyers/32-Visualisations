@@ -418,6 +418,30 @@ h1 {
   text-shadow: 0 0 8px rgba(120, 242, 229, 0.66);
 }
 
+.creative-previous {
+  min-width: 44px;
+  justify-content: center;
+  padding: 0;
+  margin-right: -8px;
+  border-radius: 11px 0 0 11px;
+}
+
+.creative-visual {
+  min-width: 94px;
+  padding: 0 10px;
+  gap: 8px;
+  border-radius: 0 11px 11px 0;
+}
+
+@media (max-width: 700px), (hover: none) and (pointer: coarse) {
+  .creative-previous { display: none; }
+  .creative-visual {
+    min-width: 122px;
+    padding: 0 12px 0 15px;
+    border-radius: 11px;
+  }
+}
+
 .creative-alchemy {
   border-color: rgba(224, 169, 90, 0.46);
   background: linear-gradient(145deg, rgba(90, 58, 99, 0.94), rgba(25, 16, 34, 0.98));
@@ -2714,6 +2738,7 @@ body[data-arcana="pentacles"] { --arcana-accent: #e6c76e; }
 body[data-arcana="wands"] { --arcana-accent: #f0a064; }
 body[data-arcana="major"] { --arcana-accent: #d9b3ff; }
 body[data-arcana="damned"] { --arcana-accent: #ff806e; }
+body[data-arcana="sublimed"] { --arcana-accent: #a7eaff; }
 body[data-arcana] .car-season-button .arcana-icon { color: var(--arcana-accent); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--arcana-accent) 70%, transparent)); }
 body[data-arcana] .season-control { border-color: color-mix(in srgb, var(--arcana-accent) 52%, #404852); }
 .season-autumn-icon, body[data-season="autumn"] .season-summer-icon { display: none; }

@@ -100,8 +100,16 @@ Copy-Item -LiteralPath (Join-Path $repoRoot "carol.js") -Destination $assetRoot 
 Copy-Item -LiteralPath (Join-Path $repoRoot "quiet-patch.js") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "ice-pick.js") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "sunday.js") -Destination $assetRoot -Force
+Copy-Item -LiteralPath (Join-Path $repoRoot "lights-out.js") -Destination $assetRoot -Force
+Copy-Item -LiteralPath (Join-Path $repoRoot "bins.js") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "ice-pick.webp") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "sunday.png") -Destination $assetRoot -Force
+Copy-Item -LiteralPath (Join-Path $repoRoot "bins-extra.webp") -Destination $assetRoot -Force
+Copy-Item -LiteralPath (Join-Path $repoRoot "bins-cast.webp") -Destination $assetRoot -Force
+Copy-Item -LiteralPath (Join-Path $repoRoot "bins-plate.webp") -Destination $assetRoot -Force
+Copy-Item -LiteralPath (Join-Path $repoRoot "bins-past.webp") -Destination $assetRoot -Force
+Copy-Item -LiteralPath (Join-Path $repoRoot "bins-home.webp") -Destination $assetRoot -Force
+Copy-Item -LiteralPath (Join-Path $repoRoot "bins-watch.webp") -Destination $assetRoot -Force
 Copy-Item -Path (Join-Path $repoRoot "vision-masterplans.*") -Destination $assetRoot -Force
 Copy-Item -Path (Join-Path $repoRoot "dinosaurs.*") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "russia.js") -Destination $assetRoot -Force

@@ -1,6 +1,6 @@
 # Arcana Collections
 
-The GitHub build has 84 visualisations across six collections: 56 in the four Minor Arcana suits, one in Major Arcana, and 27 in The Damned. This is the development catalogue, not a list of what is currently on Google Play. Summer and Autumn are preserved in the [season development archive](SEASONS.md).
+The GitHub build has 145 visualisations across seven collections: 56 in the four Minor Arcana suits, 22 in Major Arcana, and 33 in The Damned and 34 in The Sublimed. This is the development catalogue, not a list of what is currently on Google Play. Summer and Autumn are preserved in the [season development archive](SEASONS.md).
 
 ## Cups
 
@@ -28,13 +28,19 @@ Equaliser; Fireworks; Pac Dance; Cephalopod Mind; Disco Jive; Glitter Fall; Butt
 
 ## Major Arcana
 
-**0 · The Fool** opens the planned 22-card collection. Its Alchemies tell three different episodes: First Light, Moonlit Crossing, and A Fool at the Fair.
+The complete 22-card journey from **0 · The Fool** to **XXI · The World**.
 
 ## The Damned
 
-The 27 visualisations outside the two decks have a collection of their own.
+Mischief, danger and the occasional system failure.
 
-Dawn Cobweb; Lingerie; Android Chicks; Boiling Pot; Hearts; Romans; Old School Games; Game of Life; Clubs; Love in the Killing Maze; Ralph’s Last Watch; Hansel & Gretel; Punting with Ladies; Busy as a bee; Kola Superdeep Borehole; Monkey Business; Orbital; Spades; Hellstrom's Hive; Starry Night; Walk like an Egyptian; Space-Time Warp; Wormhole; Slit-Scan Photography; Schlieren Photography; Anamorphic Squeeze; Bipack Processing.
+Lingerie; Android Chicks; Boiling Pot; Romans; Old School Games; Clubs; Love in the Killing Maze; Ralph’s Last Watch; Hansel & Gretel; Kola Superdeep Borehole; Monkey Business; Spades; Hellstrom's Hive; Walk like an Egyptian; Bipack Processing; DMT Visions; Bonking Bonobos; Sandscape; What those bloody androids are wearing..; Door Gunner; Cats and Dogs; Computer Bank; Punch and Judy; System Updates; Vector Battle; Courtesan Sans Caress; Space Hopper; Barry Seal; Death Star; Russia; Dinosaurs; Vision Masterplans; Ice Pick.
+
+## The Sublimed
+
+Love, memory and wonder, from a Lancashire kitchen to the far reaches of space.
+
+He's Left the Bloody Lights On Again; You Need to Put the Bins Out Tomorrow; The Sunday Afternoon of the Friday Night; Dawn Cobweb; Hearts; Punting with Ladies; Busy as a bee; Orbital; Starry Night; Space-Time Warp; Wormhole; Slit-Scan Photography; Schlieren Photography; Anamorphic Squeeze; Rousseau; Pond Life; Ocean Deep; Wigan; What if P = BQP?; The Alexandria Quartet; Charcoal Lover; Gradient Squid; Cosmos; Hearth and Home; The Projectionist; Hidden in Plain Sight; The Story of Zero; The Longest Night; Wing Suit; A Christmas Carol; A Quiet Patch; Tattoos; Game of Life; Girls.
 
 ## Switching Scenes
 

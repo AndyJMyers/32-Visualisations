@@ -70,6 +70,7 @@ const carSeasonLabel = document.querySelector("#carSeasonLabel");
 const carPreviousButton = document.querySelector("#carPreviousButton");
 const carPlayButton = document.querySelector("#carPlayButton");
 const carNextButton = document.querySelector("#carNextButton");
+const desktopPreviousVisualButton = document.querySelector("#desktopPreviousVisualButton");
 const desktopNextVisualButton = document.querySelector("#desktopNextVisualButton");
 const desktopAlchemyButton = document.querySelector("#desktopAlchemyButton");
 const desktopSpeedButton = document.querySelector("#desktopSpeedButton");
@@ -156,60 +157,37 @@ autumnVisualOptions.push(['carol', 'A Christmas Carol']);
 autumnVisualOptions.push(['quietpatch', 'A Quiet Patch']);
 autumnVisualOptions.push(['icepick', 'Ice Pick']);
 autumnVisualOptions.push(['sunday', 'The Sunday Afternoon of the Friday Night']);
+autumnVisualOptions.push(['lightsout', 'He\'s Left the Bloody Lights On Again']);
+autumnVisualOptions.push(['bins', 'You Need to Put the Bins Out Tomorrow']);
 autumnVisualOptions.push(['doorgunner', 'Door Gunner']);
 autumnVisualOptions.push(['dmtvisions', 'DMT Visions']);
 autumnVisualOptions.push(['bonkingbonobos', 'Bonking Bonobos']);
 autumnVisualOptions.push(['sandscape', 'Sandscape']);
 autumnVisualOptions.push(['androidcouture', 'What those bloody androids are wearing..']);
-const arcanaSuits = [
-  { id: 'cups', label: 'Cups', visuals: ['swampbubbles', 'lizardlouche', 'goddesskisses', 'turtleriver', 'oilslide', 'oysterpearls', 'waterlilies', 'innerspace', 'champagnefountain', 'shysmiles', 'ratrace', 'sunflowersmiles', 'opiumeater', 'lifestudies', 'dawncobweb', 'lingerie', 'androidchicks', 'boilingpot'] },
-  { id: 'swords', label: 'Swords', visuals: ['arrowstorm', 'knifethunk', 'lightning', 'asteroids', 'warofroses', 'thescream', 'yourcall', 'beowulf', 'churchill', 'ironlady', 'blair', 'pnp', 'bones', 'spaced', 'romans', 'oldschoolgames'] },
-  { id: 'pentacles', label: 'Pentacles', visuals: ['branchhands', 'tipustiger', 'climbinggarden', 'bobrossgarden', 'cathedralorganism', 'mondrian', 'pollocks', 'toadstools', 'lastmow', 'squirrel', 'autumndrive', 'harvest', 'birdseye', 'plentyofpuff', 'ralphwatch', 'hanselgretel', 'puntingwithladies', 'busybee'] },
-  { id: 'wands', label: 'Wands', visuals: ['fireworks', 'pacdance', 'cephalopod', 'discojive', 'glitterfall', 'butterflyhost', 'octopusocclusion', 'mandelbrot', 'eyevisions', 'interzoneoracles', 'hypnoticflight', 'kaleidoscope', 'snakeconga', 'starrynight', 'walkegyptian', 'equalizer'] },
-];
-arcanaSuits.find(suit => suit.id === 'pentacles').visuals.push('kolasuperdeep');
-arcanaSuits.find(suit => suit.id === 'pentacles').visuals.push('monkeybusiness');
-arcanaSuits.find(suit => suit.id === 'wands').visuals.push('spacetimewarp');
-arcanaSuits.find(suit => suit.id === 'wands').visuals.push('wormhole');
-arcanaSuits.find(suit => suit.id === 'pentacles').visuals.push('orbital');
-arcanaSuits.find(suit => suit.id === 'wands').visuals.push('slitscan');
-arcanaSuits.find(suit => suit.id === 'wands').visuals.push('schlieren');
-arcanaSuits.find(suit => suit.id === 'wands').visuals.push('anamorphic');
-arcanaSuits.find(suit => suit.id === 'wands').visuals.push('bipack');
-arcanaSuits.find(suit => suit.id === 'swords').visuals.push('gameoflife');
-arcanaSuits.find(suit => suit.id === 'cups').visuals.push('hearts');
-arcanaSuits.find(suit => suit.id === 'swords').visuals.push('clubs');
-arcanaSuits.find(suit => suit.id === 'pentacles').visuals.push('spades');
-arcanaSuits.find(suit => suit.id === 'pentacles').visuals.push('hellstromhive');
-arcanaSuits.find(suit => suit.id === 'swords').visuals.push('berzerk');
 const minorSuitSize = 14;
-// Keep the default visual in Wands and let each suit's ordered list define its core deck.
-const wands = arcanaSuits.find(suit => suit.id === 'wands').visuals;
-wands.unshift(...wands.splice(wands.indexOf('equalizer'), 1));
-const damnedVisuals = arcanaSuits.flatMap(suit => suit.visuals.splice(minorSuitSize));
-damnedVisuals.push('dmtvisions', 'bonkingbonobos', 'sandscape', 'androidcouture', 'doorgunner', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife', 'oceandeep', 'punchjudy', 'wigan', 'pbqp', 'alexandria', 'charcoallover', 'systemupdates', 'gradientsquid');
-damnedVisuals.push('vectorbattle');
-damnedVisuals.push('cosmos');
-damnedVisuals.push('courtesan');
-damnedVisuals.push('hearthhome');
-damnedVisuals.push('projectionist');
-damnedVisuals.push('spacehopper');
-damnedVisuals.push('barryseal');
-damnedVisuals.push('hidden');
-damnedVisuals.push('deathstar');
-damnedVisuals.push('russia');
-damnedVisuals.push('dinosaurs');
-damnedVisuals.push('masterplans');
-damnedVisuals.push('tattoos');
-damnedVisuals.push('storyzero');
-damnedVisuals.push('longestnight');
-damnedVisuals.push('wingsuit');
-damnedVisuals.push('carol');
-damnedVisuals.push('quietpatch');
-damnedVisuals.push('icepick');
-damnedVisuals.push('sunday');
-arcanaSuits.push({ id: 'major', label: 'Major Arcana', visuals: ['thefool', 'themagician', 'thepriestess', 'theempress', 'theemperor', 'thehierophant', 'thelovers', 'thechariot', 'justice', 'thehermit', 'wheeloffortune', 'strength', 'thehangedman', 'death', 'temperance', 'thedevil', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld'] });
-arcanaSuits.push({ id: 'damned', label: 'The Damned', visuals: damnedVisuals });
+const arcanaSuits = [
+  { id: 'cups', label: 'Cups', visuals: ['swampbubbles', 'lizardlouche', 'goddesskisses', 'turtleriver', 'oilslide', 'oysterpearls', 'waterlilies', 'innerspace', 'champagnefountain', 'shysmiles', 'ratrace', 'sunflowersmiles', 'opiumeater', 'lifestudies'] },
+  { id: 'swords', label: 'Swords', visuals: ['arrowstorm', 'knifethunk', 'lightning', 'asteroids', 'warofroses', 'thescream', 'yourcall', 'beowulf', 'churchill', 'ironlady', 'blair', 'pnp', 'bones', 'spaced'] },
+  { id: 'pentacles', label: 'Pentacles', visuals: ['branchhands', 'tipustiger', 'climbinggarden', 'bobrossgarden', 'cathedralorganism', 'mondrian', 'pollocks', 'toadstools', 'lastmow', 'squirrel', 'autumndrive', 'harvest', 'birdseye', 'plentyofpuff'] },
+  { id: 'wands', label: 'Wands', visuals: ['equalizer', 'fireworks', 'pacdance', 'cephalopod', 'discojive', 'glitterfall', 'butterflyhost', 'octopusocclusion', 'mandelbrot', 'eyevisions', 'interzoneoracles', 'hypnoticflight', 'kaleidoscope', 'snakeconga'] },
+  { id: 'major', label: 'Major Arcana', visuals: ['thefool', 'themagician', 'thepriestess', 'theempress', 'theemperor', 'thehierophant', 'thelovers', 'thechariot', 'justice', 'thehermit', 'wheeloffortune', 'strength', 'thehangedman', 'death', 'temperance', 'thedevil', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld'] },
+  { id: 'damned', label: 'The Damned', visuals: [
+    'lingerie', 'androidchicks', 'boilingpot', 'romans', 'oldschoolgames', 'clubs',
+    'berzerk', 'ralphwatch', 'hanselgretel', 'kolasuperdeep', 'monkeybusiness', 'spades',
+    'hellstromhive', 'walkegyptian', 'bipack', 'dmtvisions', 'bonkingbonobos', 'sandscape',
+    'androidcouture', 'doorgunner', 'catsdogs', 'computerbank', 'punchjudy', 'systemupdates',
+    'vectorbattle', 'courtesan', 'spacehopper', 'barryseal', 'deathstar', 'russia',
+    'dinosaurs', 'masterplans', 'icepick',
+  ] },
+  { id: 'sublimed', label: 'The Sublimed', visuals: [
+    'lightsout', 'bins', 'sunday', 'dawncobweb', 'hearts', 'puntingwithladies', 'busybee',
+    'orbital', 'starrynight', 'spacetimewarp', 'wormhole', 'slitscan', 'schlieren',
+    'anamorphic', 'rousseau', 'pondlife', 'oceandeep', 'wigan', 'pbqp',
+    'alexandria', 'charcoallover', 'gradientsquid', 'cosmos', 'hearthhome', 'projectionist',
+    'hidden', 'storyzero', 'longestnight', 'wingsuit', 'carol', 'quietpatch',
+    'tattoos', 'gameoflife', 'girls',
+  ] },
+];
 const allVisualOptions = new Map([...summerVisualOptions, ...autumnVisualOptions].map(([value, label]) => [value, value === 'thefool' ? label : label.replace(/^\d+\s*[·.]\s*/, '')]));
 const visualSourceSeason = new Map([...summerVisualOptions.map(([value]) => [value, 'summer']), ...autumnVisualOptions.map(([value]) => [value, 'autumn'])]);
 const arcanaSuitByVisual = new Map(arcanaSuits.flatMap(suit => suit.visuals.map(value => [value, suit.id])));
@@ -318,6 +296,8 @@ function activeAlchemyRecipes() {
   if (visualizerSelect.value === 'quietpatch') return window.QuietPatch.recipes;
   if (visualizerSelect.value === 'icepick') return window.IcePick.recipes;
   if (visualizerSelect.value === 'sunday') return window.SundayAfternoon.recipes;
+  if (visualizerSelect.value === 'lightsout') return window.LightsOut.recipes;
+  if (visualizerSelect.value === 'bins') return window.GreenBin.recipes;
   if (visualizerSelect.value === 'masterplans') return window.Masterplans.recipes;
   if (visualizerSelect.value === 'dinosaurs') return window.Dinosaurs.recipes;
   if (visualizerSelect.value === 'russia') return window.Russia.recipes;
@@ -475,6 +455,20 @@ function drawAutumnFrame(c, buffer = null) {
   }
   if (visualizerSelect.value === 'systemupdates') {
     window.SystemUpdates.draw(c, visualizer.width, visualizer.height, visualSceneTime(true, 0, `systemupdates:${fireworkFormSelect.value}`), { form: fireworkFormSelect.value, bass, mid, treble });
+    return;
+  }
+  if (visualizerSelect.value === 'bins') {
+    const form = fireworkFormSelect.value;
+    const clock = visualSceneTime(true, 0, `bins:${form}`);
+    const match = /bins? out tomorrow/i.test(currentTrackDisplayName()) && audio.duration > 0 && Number.isFinite(audio.duration);
+    window.GreenBin.draw(c, visualizer.width, visualizer.height, clock, {
+      form, bass, mid, treble, progress: match ? audio.currentTime / audio.duration : null,
+    });
+    return;
+  }
+  if (visualizerSelect.value === 'lightsout') {
+    const form = fireworkFormSelect.value;
+    window.LightsOut.draw(c, visualizer.width, visualizer.height, visualSceneTime(true, 0, `lightsout:${form}`), { form, bass, mid, treble });
     return;
   }
   if (visualizerSelect.value === 'sunday') {
@@ -1167,7 +1161,9 @@ let moodState = {
 
 const peakHoldMs = 3200;
 const defaultDirectoryName = "TVR Playlist";
-const defaultLibraryApi = "http://127.0.0.1:4173/api/tracks";
+const defaultLibraryApi = window.location?.hostname === "127.0.0.1" && window.location.protocol === "http:"
+  ? "/api/tracks"
+  : "http://127.0.0.1:4173/api/tracks";
 const directoryStoreName = "waveDeckDirectory";
 const sessionStoreName = "waveDeckSession";
 const androidBridge = window.AndroidWaveDeck || null;
@@ -1481,6 +1477,18 @@ const visualizerConfigs = {
     controls: { size: false, count: false, grasp: false, speed: false, theme: false },
     labels: { form: 'Alchemy' },
     forms: window.Cosmos.forms,
+  },
+  bins: {
+    ariaLabel: 'You Need to Put the Bins Out Tomorrow',
+    controls: { size: false, count: false, grasp: false, speed: false, theme: false },
+    labels: { form: 'Alchemy' },
+    forms: window.GreenBin.forms,
+  },
+  lightsout: {
+    ariaLabel: "He's Left the Bloody Lights On Again",
+    controls: { size: false, count: false, grasp: false, speed: false, theme: false },
+    labels: { form: 'Alchemy' },
+    forms: window.LightsOut.forms,
   },
   sunday: {
     ariaLabel: 'The Sunday Afternoon of the Friday Night: Everything Is Real',
@@ -2827,6 +2835,7 @@ function setControlsEnabled(enabled) {
     carNextVisualButton,
     carAlchemyButton,
     carAgitationButton,
+    desktopPreviousVisualButton,
     desktopNextVisualButton,
     desktopAlchemyButton,
     desktopSpeedButton,
@@ -3145,6 +3154,8 @@ function alchemyRecipeIndex() {
   if (visualizerSelect.value === 'quietpatch') return Math.max(0, window.QuietPatch.forms.findIndex(([id]) => id === fireworkFormSelect.value));
   if (visualizerSelect.value === 'icepick') return Math.max(0, window.IcePick.forms.findIndex(([id]) => id === fireworkFormSelect.value));
   if (visualizerSelect.value === 'sunday') return Math.max(0, window.SundayAfternoon.forms.findIndex(([id]) => id === fireworkFormSelect.value));
+  if (visualizerSelect.value === 'lightsout') return Math.max(0, window.LightsOut.forms.findIndex(([id]) => id === fireworkFormSelect.value));
+  if (visualizerSelect.value === 'bins') return Math.max(0, window.GreenBin.forms.findIndex(([id]) => id === fireworkFormSelect.value));
   if (visualizerSelect.value === 'masterplans') return Math.max(0, window.Masterplans.forms.findIndex(([id]) => id === fireworkFormSelect.value));
   if (visualizerSelect.value === 'dinosaurs') return Math.max(0, window.Dinosaurs.forms.findIndex(([id]) => id === fireworkFormSelect.value));
   if (visualizerSelect.value === 'russia') return Math.max(0, window.Russia.forms.findIndex(([id]) => id === fireworkFormSelect.value));
@@ -3945,7 +3956,7 @@ function applyAlchemicalAdjustment(recipeIndex = null) {
   const step = alchemicalStepByVisual[visualizer] || 0;
   const selectedIndex = Number.isInteger(recipeIndex) ? recipeIndex
     : ['thelovers', 'thechariot', 'justice', 'thehermit', 'thehangedman', 'wheeloffortune', 'strength', 'death', 'temperance', 'thedevil', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld', 'doorgunner'].includes(visualizer) ? alchemyRecipeIndex() + 1
-    : ['bonkingbonobos', 'sandscape', 'androidcouture', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife', 'oceandeep', 'punchjudy', 'wigan', 'pbqp', 'alexandria', 'charcoallover', 'systemupdates', 'gradientsquid', 'vectorbattle', 'cosmos', 'courtesan', 'hearthhome', 'tattoos', 'storyzero', 'longestnight', 'wingsuit', 'carol', 'quietpatch', 'icepick', 'sunday', 'masterplans', 'dinosaurs', 'russia', 'deathstar', 'hidden', 'barryseal', 'spacehopper', 'projectionist'].includes(visualizer) ? alchemyRecipeIndex() + 1
+    : ['bonkingbonobos', 'sandscape', 'androidcouture', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife', 'oceandeep', 'punchjudy', 'wigan', 'pbqp', 'alexandria', 'charcoallover', 'systemupdates', 'gradientsquid', 'vectorbattle', 'cosmos', 'courtesan', 'hearthhome', 'tattoos', 'storyzero', 'longestnight', 'wingsuit', 'carol', 'quietpatch', 'icepick', 'sunday', 'bins', 'lightsout', 'masterplans', 'dinosaurs', 'russia', 'deathstar', 'hidden', 'barryseal', 'spacehopper', 'projectionist'].includes(visualizer) ? alchemyRecipeIndex() + 1
     : ['slitscan', 'schlieren', 'anamorphic', 'bipack', 'gameoflife', 'hearts', 'clubs', 'spades', 'hellstromhive', 'berzerk', 'thefool', 'themagician', 'thepriestess', 'theempress', 'theemperor', 'thehierophant', 'dmtvisions'].includes(visualizer) ? alchemyRecipeIndex() + 1
     : visualizer === "starrynight" || visualizer === "waterlilies" || visualizer === "thescream" || visualizer === "mondrian" || visualizer === "pollocks" || visualizer === "yourcall" || visualizer === "birdseye" || visualizer === "walkegyptian" || visualizer === "romans" || visualizer === "lifestudies" || visualizer === "oldschoolgames" || visualizer === "spaced" || visualizer === "innerspace" || visualizer === "champagnefountain" || visualizer === "puntingwithladies" || visualizer === "shysmiles" || visualizer === "beowulf" || visualizer === "hanselgretel" || visualizer === "opiumeater" || visualizer === "bones" || visualizer === "churchill" || visualizer === "ironlady" || visualizer === "blair" || visualizer === "pnp" || visualizer === "plentyofpuff" ? alchemyRecipeIndex() + 1 : step;
   const recipe = activeAlchemyRecipes()[selectedIndex % activeAlchemyRecipes().length];
@@ -14907,10 +14918,10 @@ function drawIdleVisualizer() {
 
   if (currentSeason === 'autumn') {
     drawAutumnFrame(canvasContext);
-    if (['berzerk', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife', 'oceandeep', 'punchjudy', 'wigan', 'pbqp', 'alexandria', 'charcoallover', 'systemupdates', 'gradientsquid', 'vectorbattle', 'cosmos', 'courtesan', 'hearthhome', 'tattoos', 'storyzero', 'longestnight', 'wingsuit', 'carol', 'quietpatch', 'icepick', 'sunday', 'masterplans', 'dinosaurs', 'russia', 'deathstar', 'hidden', 'barryseal', 'spacehopper', 'projectionist', 'doorgunner'].includes(visualizerSelect.value) && audio.paused && !animationId) {
+    if (['berzerk', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife', 'oceandeep', 'punchjudy', 'wigan', 'pbqp', 'alexandria', 'charcoallover', 'systemupdates', 'gradientsquid', 'vectorbattle', 'cosmos', 'courtesan', 'hearthhome', 'tattoos', 'storyzero', 'longestnight', 'wingsuit', 'carol', 'quietpatch', 'icepick', 'sunday', 'bins', 'lightsout', 'masterplans', 'dinosaurs', 'russia', 'deathstar', 'hidden', 'barryseal', 'spacehopper', 'projectionist', 'doorgunner'].includes(visualizerSelect.value) && audio.paused && !animationId) {
       animationId = requestAnimationFrame(() => {
         animationId = 0;
-        if (audio.paused && ['berzerk', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife', 'oceandeep', 'punchjudy', 'wigan', 'pbqp', 'alexandria', 'charcoallover', 'systemupdates', 'gradientsquid', 'vectorbattle', 'cosmos', 'courtesan', 'hearthhome', 'tattoos', 'storyzero', 'longestnight', 'wingsuit', 'carol', 'quietpatch', 'icepick', 'sunday', 'masterplans', 'dinosaurs', 'russia', 'deathstar', 'hidden', 'barryseal', 'spacehopper', 'projectionist', 'doorgunner'].includes(visualizerSelect.value)) drawIdleVisualizer();
+        if (audio.paused && ['berzerk', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife', 'oceandeep', 'punchjudy', 'wigan', 'pbqp', 'alexandria', 'charcoallover', 'systemupdates', 'gradientsquid', 'vectorbattle', 'cosmos', 'courtesan', 'hearthhome', 'tattoos', 'storyzero', 'longestnight', 'wingsuit', 'carol', 'quietpatch', 'icepick', 'sunday', 'bins', 'lightsout', 'masterplans', 'dinosaurs', 'russia', 'deathstar', 'hidden', 'barryseal', 'spacehopper', 'projectionist', 'doorgunner'].includes(visualizerSelect.value)) drawIdleVisualizer();
       });
     }
   } else if (visualizerSelect.value === "snakeconga") {
@@ -16216,6 +16227,7 @@ playButton.addEventListener("click", togglePlayPause);
 nextButton.addEventListener("click", () => changeTrackByStep(1));
 previousButton.addEventListener("click", () => changeTrackByStep(-1));
 fullscreenButton.addEventListener("click", toggleVisualFullscreen);
+desktopPreviousVisualButton.addEventListener("click", () => changeVisualizerByStep(-1));
 desktopNextVisualButton.addEventListener("click", () => changeVisualizerByStep(1));
 desktopAlchemyButton.addEventListener("click", () => applyAlchemicalAdjustment());
 desktopSpeedButton.addEventListener("click", cycleCarAgitationGear);

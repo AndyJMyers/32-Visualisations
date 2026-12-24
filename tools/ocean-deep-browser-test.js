@@ -10,7 +10,7 @@ const { chromium } = require('playwright');
       page.on('pageerror',e=>errors.push(e.message));
       await page.clock.install();
       await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
-      await page.evaluate(()=>setArcanaSuit('damned'));
+      await page.evaluate(()=>setArcanaSuit('sublimed'));
       await page.locator('#visualizerSelect').selectOption('oceandeep',{force:true});
       assert.equal(await page.locator('#fireworkFormSelect option').count(),5);
       await page.evaluate(()=>{ const draw=OceanDeep.draw; window.jungleFrames=[]; OceanDeep.draw=(...a)=>{const s=draw(...a); jungleFrames.push(s.t);return s;}; });
