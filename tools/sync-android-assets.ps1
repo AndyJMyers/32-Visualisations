@@ -101,6 +101,7 @@ Copy-Item -LiteralPath (Join-Path $repoRoot "quiet-patch.js") -Destination $asse
 Copy-Item -LiteralPath (Join-Path $repoRoot "ice-pick.js") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "sunday.js") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "lights-out.js") -Destination $assetRoot -Force
+Copy-Item -LiteralPath (Join-Path $repoRoot "detente.js") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "npc.js") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "npc.png") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "bins.js") -Destination $assetRoot -Force
