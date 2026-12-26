@@ -1,6 +1,6 @@
 # 32 Visualisations
 
-> **147 visualisations in the GitHub build: four suits, Major Arcana, The Damned and The Sublimed.**
+> **148 visualisations in the GitHub build: four suits, Major Arcana, The Damned and The Sublimed.**
 
 **Your music. Local. Offline. One fair price. Turned all the way up.**
 
@@ -81,7 +81,7 @@ That means few controls, large targets, no account ceremony, no fiddly in-car se
 - Plays local audio files from a folder on your Android device.
 - Works without internet connectivity once installed.
 - Supports `.wav`, `.mp3`, `.m4a`, `.aac`, `.flac`, `.ogg`, and `.opus`.
-- Includes **147** audio-reactive visualisations in the GitHub build, across seven collections.
+- Includes **148** audio-reactive visualisations in the GitHub build, across seven collections.
 - Runs as a desktop browser app or an offline-first Android WebView app.
 - Offers car-style Android controls for play/pause, previous/next track, next visualisation, `Arcana`, `Alchemy`, and `Speed`.
 - Uses `Alchemy` to apply artistically chosen visual settings.
@@ -90,7 +90,7 @@ That means few controls, large targets, no account ceremony, no fiddly in-car se
 - Reveals The Garage's discreet `*` alongside the Android track picker, keeping detailed settings outside the driving controls.
 - Keeps your music local.
 
-The four Minor Arcana suits have 14 visualisations each. Cups gathers fluid, intimate and dreamlike scenes; Swords holds conflict, tension and puzzles; Pentacles leans into craft, nature and material life; Wands brings spectacle, play and unruly energy. **Major Arcana** runs from **0 · The Fool** to **XXI · The World**. Beyond the tarot, **The Damned** has 33 visualisations and **The Sublimed** has 36. See the [full collection guide](docs/ARCANA.md).
+The four Minor Arcana suits have 14 visualisations each. Cups gathers fluid, intimate and dreamlike scenes; Swords holds conflict, tension and puzzles; Pentacles leans into craft, nature and material life; Wands brings spectacle, play and unruly energy. **Major Arcana** runs from **0 · The Fool** to **XXI · The World**. Beyond the tarot, **The Damned** has 33 visualisations and **The Sublimed** has 37. See the [full collection guide](docs/ARCANA.md).
 
 ### Autumn Collection
 
@@ -263,7 +263,7 @@ When you change visuals in the GitHub build, the outgoing scene sweeps left behi
 
 ## Available Now
 
-The Android app is live on Google Play as a one-off purchase. The 147-visual catalogue, seven-collection layout and scene sweep described here are from GitHub, not a claim about what is already live on Play.
+The Android app is live on Google Play as a one-off purchase. The 148-visual catalogue, seven-collection layout and scene sweep described here are from GitHub, not a claim about what is already live on Play.
 
 If you enjoyed this, why not gain merit in this life by [buying this holy man a pint of mead or ale](https://buy.stripe.com/5kQ5kDcX8cwc52J70rds400), according to your purse?
 
