@@ -104,8 +104,11 @@ Copy-Item -LiteralPath (Join-Path $repoRoot "lights-out.js") -Destination $asset
 Copy-Item -LiteralPath (Join-Path $repoRoot "detente.js") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "npc.js") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "lovely.js") -Destination $assetRoot -Force
+Copy-Item -LiteralPath (Join-Path $repoRoot "shed.js") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "npc.png") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "lovely-posters.png") -Destination $assetRoot -Force
+Copy-Item -LiteralPath (Join-Path $repoRoot "shed-panels.png") -Destination $assetRoot -Force
+Copy-Item -LiteralPath (Join-Path $repoRoot "shed-moon.png") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "bins.js") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "ice-pick.webp") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "sunday.png") -Destination $assetRoot -Force

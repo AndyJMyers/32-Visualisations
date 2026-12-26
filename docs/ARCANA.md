@@ -1,6 +1,6 @@
 # Arcana Collections
 
-The GitHub build has 148 visualisations across seven collections: 56 in the four Minor Arcana suits, 22 in Major Arcana, and 33 in The Damned and 37 in The Sublimed. This is the development catalogue, not a list of what is currently on Google Play. Summer and Autumn are preserved in the [season development archive](SEASONS.md).
+The GitHub build has 149 visualisations across seven collections: 56 in the four Minor Arcana suits, 22 in Major Arcana, and 34 in The Damned and 37 in The Sublimed. This is the development catalogue, not a list of what is currently on Google Play. Summer and Autumn are preserved in the [season development archive](SEASONS.md).
 
 ## Cups
 
@@ -34,7 +34,7 @@ The complete 22-card journey from **0 · The Fool** to **XXI · The World**.
 
 Mischief, danger and the occasional system failure.
 
-Lingerie; Android Chicks; Boiling Pot; Romans; Old School Games; Clubs; Love in the Killing Maze; Ralph’s Last Watch; Hansel & Gretel; Kola Superdeep Borehole; Monkey Business; Spades; Hellstrom's Hive; Walk like an Egyptian; Bipack Processing; DMT Visions; Bonking Bonobos; Sandscape; What those bloody androids are wearing..; Door Gunner; Cats and Dogs; Computer Bank; Punch and Judy; System Updates; Vector Battle; Courtesan Sans Caress; Space Hopper; Barry Seal; Death Star; Russia; Dinosaurs; Vision Masterplans; Ice Pick.
+Shed Your Skin, Darling; Lingerie; Android Chicks; Boiling Pot; Romans; Old School Games; Clubs; Love in the Killing Maze; Ralph’s Last Watch; Hansel & Gretel; Kola Superdeep Borehole; Monkey Business; Spades; Hellstrom's Hive; Walk like an Egyptian; Bipack Processing; DMT Visions; Bonking Bonobos; Sandscape; What those bloody androids are wearing..; Door Gunner; Cats and Dogs; Computer Bank; Punch and Judy; System Updates; Vector Battle; Courtesan Sans Caress; Space Hopper; Barry Seal; Death Star; Russia; Dinosaurs; Vision Masterplans; Ice Pick.
 
 ## The Sublimed
 
