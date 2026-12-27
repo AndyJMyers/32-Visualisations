@@ -105,6 +105,7 @@ Copy-Item -LiteralPath (Join-Path $repoRoot "detente.js") -Destination $assetRoo
 Copy-Item -LiteralPath (Join-Path $repoRoot "npc.js") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "lovely.js") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "shed.js") -Destination $assetRoot -Force
+Copy-Item -LiteralPath (Join-Path $repoRoot "life-strange.js") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "npc.png") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "lovely-posters.png") -Destination $assetRoot -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot "shed-panels.png") -Destination $assetRoot -Force
