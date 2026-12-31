@@ -161,6 +161,7 @@ autumnVisualOptions.push(['lightsout', 'He\'s Left the Bloody Lights On Again'])
 autumnVisualOptions.push(['detente', 'Détente, with Benefits']);
 autumnVisualOptions.push(['npc', 'No Such Thing, Baby']);
 autumnVisualOptions.push(['lovely', 'All the Lovely Bond Girls']);
+autumnVisualOptions.push(['galacticpost', 'The Galactic Post Office']);
 autumnVisualOptions.push(['strangelife', 'Life is very strange now']);
 autumnVisualOptions.push(['shedskin', 'Shed Your Skin, Darling']);
 autumnVisualOptions.push(['bins', 'You Need to Put the Bins Out Tomorrow']);
@@ -185,7 +186,7 @@ const arcanaSuits = [
     'dinosaurs', 'masterplans', 'icepick',
   ] },
   { id: 'sublimed', label: 'The Sublimed', visuals: [
-    'strangelife', 'lovely', 'npc', 'detente', 'lightsout', 'bins', 'sunday', 'dawncobweb', 'hearts', 'puntingwithladies', 'busybee',
+    'galacticpost', 'strangelife', 'lovely', 'npc', 'detente', 'lightsout', 'bins', 'sunday', 'dawncobweb', 'hearts', 'puntingwithladies', 'busybee',
     'orbital', 'starrynight', 'spacetimewarp', 'wormhole', 'slitscan', 'schlieren',
     'anamorphic', 'rousseau', 'pondlife', 'oceandeep', 'wigan', 'pbqp',
     'alexandria', 'charcoallover', 'gradientsquid', 'cosmos', 'hearthhome', 'projectionist',
@@ -301,6 +302,7 @@ function activeAlchemyRecipes() {
   if (visualizerSelect.value === 'quietpatch') return window.QuietPatch.recipes;
   if (visualizerSelect.value === 'icepick') return window.IcePick.recipes;
   if (visualizerSelect.value === 'sunday') return window.SundayAfternoon.recipes;
+  if (visualizerSelect.value === 'galacticpost') return window.GalacticPost.recipes;
   if (visualizerSelect.value === 'strangelife') return window.StrangeLife.recipes;
   if (visualizerSelect.value === 'shedskin') return window.ShedSkin.recipes;
   if (visualizerSelect.value === 'lovely') return window.LovelyGirls.recipes;
@@ -474,6 +476,11 @@ function drawAutumnFrame(c, buffer = null) {
     window.GreenBin.draw(c, visualizer.width, visualizer.height, clock, {
       form, bass, mid, treble, progress: match ? audio.currentTime / audio.duration : null,
     });
+    return;
+  }
+  if (visualizerSelect.value === 'galacticpost') {
+    const form = fireworkFormSelect.value;
+    window.GalacticPost.draw(c, visualizer.width, visualizer.height, visualSceneTime(true, 0, `galacticpost:${form}`), { form, bass, mid, treble });
     return;
   }
   if (visualizerSelect.value === 'strangelife') {
@@ -1519,6 +1526,12 @@ const visualizerConfigs = {
     labels: { form: 'Alchemy' },
     forms: window.GreenBin.forms,
   },
+  galacticpost: {
+    ariaLabel: 'The Galactic Post Office',
+    controls: { size: false, count: false, grasp: false, speed: false, theme: false },
+    labels: { form: 'Alchemy' },
+    forms: window.GalacticPost.forms,
+  },
   strangelife: {
     ariaLabel: 'Life is very strange now',
     controls: { size: false, count: false, grasp: false, speed: false, theme: false },
@@ -1529,6 +1542,7 @@ const visualizerConfigs = {
     ariaLabel: 'Shed Your Skin, Darling',
     controls: { size: false, count: false, grasp: false, speed: false, theme: false },
     labels: { form: 'Alchemy' },
+    forms: window.GalacticPost.forms,
     forms: window.StrangeLife.forms,
     forms: window.ShedSkin.forms,
   },
@@ -3220,6 +3234,7 @@ function alchemyRecipeIndex() {
   if (visualizerSelect.value === 'quietpatch') return Math.max(0, window.QuietPatch.forms.findIndex(([id]) => id === fireworkFormSelect.value));
   if (visualizerSelect.value === 'icepick') return Math.max(0, window.IcePick.forms.findIndex(([id]) => id === fireworkFormSelect.value));
   if (visualizerSelect.value === 'sunday') return Math.max(0, window.SundayAfternoon.forms.findIndex(([id]) => id === fireworkFormSelect.value));
+  if (visualizerSelect.value === 'galacticpost') return Math.max(0, window.GalacticPost.forms.findIndex(([id]) => id === fireworkFormSelect.value));
   if (visualizerSelect.value === 'strangelife') return Math.max(0, window.StrangeLife.forms.findIndex(([id]) => id === fireworkFormSelect.value));
   if (visualizerSelect.value === 'shedskin') return Math.max(0, window.ShedSkin.forms.findIndex(([id]) => id === fireworkFormSelect.value));
   if (visualizerSelect.value === 'lovely') return Math.max(0, window.LovelyGirls.forms.findIndex(([id]) => id === fireworkFormSelect.value));
@@ -4027,7 +4042,7 @@ function applyAlchemicalAdjustment(recipeIndex = null) {
   const step = alchemicalStepByVisual[visualizer] || 0;
   const selectedIndex = Number.isInteger(recipeIndex) ? recipeIndex
     : ['thelovers', 'thechariot', 'justice', 'thehermit', 'thehangedman', 'wheeloffortune', 'strength', 'death', 'temperance', 'thedevil', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld', 'doorgunner'].includes(visualizer) ? alchemyRecipeIndex() + 1
-    : ['bonkingbonobos', 'sandscape', 'androidcouture', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife', 'oceandeep', 'punchjudy', 'wigan', 'pbqp', 'alexandria', 'charcoallover', 'systemupdates', 'gradientsquid', 'vectorbattle', 'cosmos', 'courtesan', 'hearthhome', 'tattoos', 'storyzero', 'longestnight', 'wingsuit', 'carol', 'quietpatch', 'icepick', 'sunday', 'bins', 'shedskin', 'strangelife', 'lovely', 'npc', 'detente', 'lightsout', 'masterplans', 'dinosaurs', 'russia', 'deathstar', 'hidden', 'barryseal', 'spacehopper', 'projectionist'].includes(visualizer) ? alchemyRecipeIndex() + 1
+    : ['bonkingbonobos', 'sandscape', 'androidcouture', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife', 'oceandeep', 'punchjudy', 'wigan', 'pbqp', 'alexandria', 'charcoallover', 'systemupdates', 'gradientsquid', 'vectorbattle', 'cosmos', 'courtesan', 'hearthhome', 'tattoos', 'storyzero', 'longestnight', 'wingsuit', 'carol', 'quietpatch', 'icepick', 'sunday', 'bins', 'shedskin', 'galacticpost', 'strangelife', 'lovely', 'npc', 'detente', 'lightsout', 'masterplans', 'dinosaurs', 'russia', 'deathstar', 'hidden', 'barryseal', 'spacehopper', 'projectionist'].includes(visualizer) ? alchemyRecipeIndex() + 1
     : ['slitscan', 'schlieren', 'anamorphic', 'bipack', 'gameoflife', 'hearts', 'clubs', 'spades', 'hellstromhive', 'berzerk', 'thefool', 'themagician', 'thepriestess', 'theempress', 'theemperor', 'thehierophant', 'dmtvisions'].includes(visualizer) ? alchemyRecipeIndex() + 1
     : visualizer === "starrynight" || visualizer === "waterlilies" || visualizer === "thescream" || visualizer === "mondrian" || visualizer === "pollocks" || visualizer === "yourcall" || visualizer === "birdseye" || visualizer === "walkegyptian" || visualizer === "romans" || visualizer === "lifestudies" || visualizer === "oldschoolgames" || visualizer === "spaced" || visualizer === "innerspace" || visualizer === "champagnefountain" || visualizer === "puntingwithladies" || visualizer === "shysmiles" || visualizer === "beowulf" || visualizer === "hanselgretel" || visualizer === "opiumeater" || visualizer === "bones" || visualizer === "churchill" || visualizer === "ironlady" || visualizer === "blair" || visualizer === "pnp" || visualizer === "plentyofpuff" ? alchemyRecipeIndex() + 1 : step;
   const recipe = activeAlchemyRecipes()[selectedIndex % activeAlchemyRecipes().length];
@@ -14989,10 +15004,10 @@ function drawIdleVisualizer() {
 
   if (currentSeason === 'autumn') {
     drawAutumnFrame(canvasContext);
-    if (['berzerk', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife', 'oceandeep', 'punchjudy', 'wigan', 'pbqp', 'alexandria', 'charcoallover', 'systemupdates', 'gradientsquid', 'vectorbattle', 'cosmos', 'courtesan', 'hearthhome', 'tattoos', 'storyzero', 'longestnight', 'wingsuit', 'carol', 'quietpatch', 'icepick', 'sunday', 'bins', 'shedskin', 'strangelife', 'lovely', 'npc', 'detente', 'lightsout', 'masterplans', 'dinosaurs', 'russia', 'deathstar', 'hidden', 'barryseal', 'spacehopper', 'projectionist', 'doorgunner'].includes(visualizerSelect.value) && audio.paused && !animationId) {
+    if (['berzerk', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife', 'oceandeep', 'punchjudy', 'wigan', 'pbqp', 'alexandria', 'charcoallover', 'systemupdates', 'gradientsquid', 'vectorbattle', 'cosmos', 'courtesan', 'hearthhome', 'tattoos', 'storyzero', 'longestnight', 'wingsuit', 'carol', 'quietpatch', 'icepick', 'sunday', 'bins', 'shedskin', 'galacticpost', 'strangelife', 'lovely', 'npc', 'detente', 'lightsout', 'masterplans', 'dinosaurs', 'russia', 'deathstar', 'hidden', 'barryseal', 'spacehopper', 'projectionist', 'doorgunner'].includes(visualizerSelect.value) && audio.paused && !animationId) {
       animationId = requestAnimationFrame(() => {
         animationId = 0;
-        if (audio.paused && ['berzerk', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife', 'oceandeep', 'punchjudy', 'wigan', 'pbqp', 'alexandria', 'charcoallover', 'systemupdates', 'gradientsquid', 'vectorbattle', 'cosmos', 'courtesan', 'hearthhome', 'tattoos', 'storyzero', 'longestnight', 'wingsuit', 'carol', 'quietpatch', 'icepick', 'sunday', 'bins', 'shedskin', 'strangelife', 'lovely', 'npc', 'detente', 'lightsout', 'masterplans', 'dinosaurs', 'russia', 'deathstar', 'hidden', 'barryseal', 'spacehopper', 'projectionist', 'doorgunner'].includes(visualizerSelect.value)) drawIdleVisualizer();
+        if (audio.paused && ['berzerk', 'thetower', 'thestar', 'themoon', 'thesun', 'judgement', 'theworld', 'girls', 'catsdogs', 'computerbank', 'rousseau', 'pondlife', 'oceandeep', 'punchjudy', 'wigan', 'pbqp', 'alexandria', 'charcoallover', 'systemupdates', 'gradientsquid', 'vectorbattle', 'cosmos', 'courtesan', 'hearthhome', 'tattoos', 'storyzero', 'longestnight', 'wingsuit', 'carol', 'quietpatch', 'icepick', 'sunday', 'bins', 'shedskin', 'galacticpost', 'strangelife', 'lovely', 'npc', 'detente', 'lightsout', 'masterplans', 'dinosaurs', 'russia', 'deathstar', 'hidden', 'barryseal', 'spacehopper', 'projectionist', 'doorgunner'].includes(visualizerSelect.value)) drawIdleVisualizer();
       });
     }
   } else if (visualizerSelect.value === "snakeconga") {
